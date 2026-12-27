@@ -102,9 +102,15 @@ public final class Config {
 	public static final String HEXID_FILE = "./config/hexid/hexid.txt";
 
 	// main
+	
+	// ADDED BY VEGA
 	public static boolean AUTO_SHOTS_FREE;
 	/** Regras {peso (-1 = qualquer), enchant mínimo, efeito} */
 	public static final List<int[]> SHOT_EFFECT_RULES = new ArrayList<>();
+	public static boolean AOE_ALL_WEAPONS;
+	public static int AOE_HIT_PERCENT;
+	// ADD BY VEGA
+	
 	public static final String CHARACTER_CONFIG_FILE = "./config/main/Character.ini";
 	public static final String CHAT_FILTER_FILE = "./config/main/chatfilter.txt";
 	public static final String CH_SIEGE_FILE = "./config/main/ConquerableHallSiege.ini";
@@ -1571,6 +1577,8 @@ public final class Config {
 			final PropertiesParser Character = new PropertiesParser(CHARACTER_CONFIG_FILE);
 			AUTO_SHOTS_FREE = Character.getBoolean("AutoShotsFree", false);
 			loadShotEffectRules(Character.getString("ShotEffectByEnchant", ""));
+			AOE_ALL_WEAPONS = Character.getBoolean("AoeAllWeapons", false);
+			AOE_HIT_PERCENT = Math.max(1, Math.min(Character.getInt("AoeHitPercent", 80), 160));
 
 			ALT_GAME_DELEVEL = Character.getBoolean("Delevel", true);
 			DECREASE_SKILL_LEVEL = Character.getBoolean("DecreaseSkillOnDelevel", true);

@@ -30,35 +30,27 @@ import org.w3c.dom.Node;
 /**
  * @author UnAfraid
  */
-public class KarmaData implements IXmlReader
-{
+public class KarmaData implements IXmlReader {
 	private final Map<Integer, Double> _karmaTable = new HashMap<>();
-	
-	public KarmaData()
-	{
+
+	public KarmaData() {
 		load();
 	}
-	
+
 	@Override
-	public synchronized void load()
-	{
+	public synchronized void load() {
 		_karmaTable.clear();
 		parseDatapackFile("data/xml/stats/chars/pcKarmaIncrease.xml");
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _karmaTable.size() + " karma modifiers.");
 	}
-	
+
 	@Override
-	public void parseDocument(Document doc)
-	{
+	public void parseDocument(Document doc) {
 		NamedNodeMap attrs;
-		for (Node n = doc.getFirstChild(); n != null; n = n.getNextSibling())
-		{
-			if ("pcKarmaIncrease".equalsIgnoreCase(n.getNodeName()))
-			{
-				for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
-				{
-					if ("increase".equalsIgnoreCase(d.getNodeName()))
-					{
+		for (Node n = doc.getFirstChild(); n != null; n = n.getNextSibling()) {
+			if ("pcKarmaIncrease".equalsIgnoreCase(n.getNodeName())) {
+				for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling()) {
+					if ("increase".equalsIgnoreCase(d.getNodeName())) {
 						attrs = d.getAttributes();
 						_karmaTable.put(parseInteger(attrs, "lvl"), parseDouble(attrs, "val"));
 					}
@@ -66,27 +58,30 @@ public class KarmaData implements IXmlReader
 			}
 		}
 	}
-	
+
 	/**
 	 * @param level
 	 * @return {@code double} modifier used to calculate karma lost upon death.
 	 */
-	public double getMultiplier(int level)
-	{
+	public double getMultiplier(int level) {
+		// níveis acima do XML usam o maior valor cadastrado
+		while ((level > 1) && !_karmaTable.containsKey(level)) {
+			level--;
+		}
+		
 		return _karmaTable.get(level);
 	}
-	
+
 	/**
 	 * Gets the single instance of KarmaData.
+	 * 
 	 * @return single instance of KarmaData
 	 */
-	public static KarmaData getInstance()
-	{
+	public static KarmaData getInstance() {
 		return SingletonHolder._instance;
 	}
-	
-	private static class SingletonHolder
-	{
+
+	private static class SingletonHolder {
 		protected static final KarmaData _instance = new KarmaData();
 	}
 }

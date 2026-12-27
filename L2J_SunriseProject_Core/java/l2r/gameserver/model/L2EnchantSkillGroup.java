@@ -65,7 +65,8 @@ public final class L2EnchantSkillGroup
 			_rate = new byte[24];
 			for (int i = 0; i < 24; i++)
 			{
-				_rate[i] = set.getByte("chance" + (76 + i), (byte) 0);
+				// nível sem chance no XML repete a chance do nível anterior
+				_rate[i] = set.getByte("chance" + (76 + i), i > 0 ? _rate[i - 1] : (byte) 0);
 			}
 		}
 		
@@ -101,7 +102,7 @@ public final class L2EnchantSkillGroup
 			{
 				return 0;
 			}
-			return _rate[ply.getLevel() - 76];
+			return _rate[Math.min(ply.getLevel() - 76, _rate.length - 1)];
 		}
 	}
 }

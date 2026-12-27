@@ -677,7 +677,7 @@ public class CharStat
 		{
 			baseAttackAngle = 120;
 		}
-		return baseAttackAngle;
+		return (int) calcStat(Stats.POWER_ATTACK_ANGLE, baseAttackAngle, null, null);
 	}
 	
 	/**

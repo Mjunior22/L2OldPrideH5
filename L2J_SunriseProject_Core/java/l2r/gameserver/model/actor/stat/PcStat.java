@@ -21,6 +21,7 @@ package l2r.gameserver.model.actor.stat;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import l2r.Config;
+import l2r.gameserver.custom.ClassUpgrade;
 import l2r.gameserver.data.xml.impl.ExperienceData;
 import l2r.gameserver.data.xml.impl.PetData;
 import l2r.gameserver.enums.PcCondOverride;
@@ -316,6 +317,7 @@ public class PcStat extends PlayableStat
 			getActiveChar().sendPacket(SystemMessageId.YOU_INCREASED_YOUR_LEVEL);
 			
 			L2ClassMasterInstance.showQuestionMark(getActiveChar());
+			ClassUpgrade.showWindow(getActiveChar());
 		}
 		
 		// Give AutoGet skills and all normal skills if Auto-Learn is activated.

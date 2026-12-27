@@ -22,6 +22,7 @@ import l2r.Config;
 import l2r.gameserver.LoginServerThread;
 import l2r.gameserver.SevenSigns;
 import l2r.gameserver.cache.HtmCache;
+import l2r.gameserver.custom.ClassUpgrade;
 import l2r.gameserver.data.sql.AnnouncementsTable;
 import l2r.gameserver.data.xml.impl.AdminData;
 import l2r.gameserver.data.xml.impl.SkillTreesData;
@@ -602,6 +603,7 @@ public class EnterWorld extends L2GameClientPacket
 		/** End of Custom Section */
 		
 		L2ClassMasterInstance.showQuestionMark(activeChar);
+		ClassUpgrade.showWindow(activeChar);
 		
 		int birthday = activeChar.checkBirthDay();
 		if (birthday == 0)

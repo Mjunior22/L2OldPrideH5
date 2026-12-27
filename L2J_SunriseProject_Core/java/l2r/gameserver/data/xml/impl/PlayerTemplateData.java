@@ -57,6 +57,7 @@ public final class PlayerTemplateData implements IXmlReader
 	{
 		_playerTemplates.clear();
 		parseDirectory("data/xml/stats/chars/baseStats", false);
+		_playerTemplates.values().forEach(L2PcTemplate::fillMissingLevels);
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _playerTemplates.size() + " character templates.");
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _dataCount + " level up gain records.");
 	}

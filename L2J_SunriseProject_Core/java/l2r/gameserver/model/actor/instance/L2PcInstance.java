@@ -64,6 +64,7 @@ import l2r.gameserver.ai.L2SummonAI;
 import l2r.gameserver.cache.WarehouseCacheManager;
 import l2r.gameserver.communitybbs.BB.Forum;
 import l2r.gameserver.communitybbs.Managers.ForumsBBSManager;
+import l2r.gameserver.custom.ClassUpgrade;
 import l2r.gameserver.data.sql.CharNameTable;
 import l2r.gameserver.data.sql.CharSummonTable;
 import l2r.gameserver.data.sql.ClanTable;
@@ -8828,12 +8829,14 @@ public final class L2PcInstance extends L2Playable {
 			return (weapon != null) ? weapon.getItemGradeSPlus().getId() : 0;
 		}
 
-		if (weapon == null) {
+		final L2ItemInstance weaponInstance = getActiveWeaponInstance();
+		if ((weapon == null) || (weaponInstance == null))
+		{
 			return 5;
 		}
 
 		final int weight = Math.max(0, Math.min(weapon.getWeight(), 5));
-		final int enchant = getActiveWeaponInstance().getEnchantLevel();
+		final int enchant = weaponInstance.getEnchantLevel();
 		int effect = 5;
 		int bestEnchant = -1;
 		boolean bestExact = false;
@@ -8862,12 +8865,6 @@ public final class L2PcInstance extends L2Playable {
 		}
 
 		final int effect = getShotEffect();
-		
-		final L2ItemInstance wep = getActiveWeaponInstance();
-		if (isGM() && (wep != null))
-		{
-			sendMessage("Shot: id=" + wep.getId() + " peso=" + wep.getItem().getWeight() + " enchant=+" + wep.getEnchantLevel() + " efeito=" + effect);
-		}
 		
 		// índice = efeito (0 a 5)
 		final int[] soulShots = { 2039, 2150, 2151, 2152, 2153, 2154 };
@@ -9503,6 +9500,9 @@ public final class L2PcInstance extends L2Playable {
 	 * @return boolean subclassAdded
 	 */
 	public boolean addSubClass(int classId, int classIndex) {
+		
+		classId = ClassUpgrade.finalClass(classId);
+		
 		if (!_subclassLock.tryLock()) {
 			return false;
 		}
@@ -9841,6 +9841,8 @@ public final class L2PcInstance extends L2Playable {
 					L2ClassMasterInstance.showQuestionMark(this);
 				}
 			}
+			
+			ClassUpgrade.showWindow(this);
 			return true;
 		} finally {
 			_subclassLock.unlock();
