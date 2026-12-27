@@ -26,6 +26,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -41,6 +42,7 @@ import javax.script.ScriptException;
 import javax.script.SimpleScriptContext;
 
 import l2r.Config;
+import l2r.gameserver.scripting.java.JdkScriptEngineFactory;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -88,7 +90,8 @@ public final class L2ScriptEngineManager
 	protected L2ScriptEngineManager()
 	{
 		ScriptEngineManager scriptEngineManager = new ScriptEngineManager();
-		List<ScriptEngineFactory> factories = scriptEngineManager.getEngineFactories();
+		List<ScriptEngineFactory> factories = new ArrayList<>(scriptEngineManager.getEngineFactories());
+		factories.add(new JdkScriptEngineFactory());
 		
 		for (ScriptEngineFactory factory : factories)
 		{

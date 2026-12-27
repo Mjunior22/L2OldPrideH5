@@ -69,8 +69,7 @@ import org.w3c.dom.Node;
  * The files are usually located in config folder in server root folder.<br>
  * Each configuration has a default value (that should reflect retail behavior).
  */
-public final class Config
-{
+public final class Config {
 	private static final Logger _log = LoggerFactory.getLogger(Config.class);
 	// --------------------------------------------------
 	// Constants
@@ -79,7 +78,7 @@ public final class Config
 	// --------------------------------------------------
 	// L2J Property File Definitions
 	// --------------------------------------------------
-	
+
 	// Bosses
 	public static final String ANTHARAS_CONFIG = "./config/bosses/Antharas.ini";
 	public static final String BAIUM_CONFIG = "./config/bosses/Baium.ini";
@@ -98,11 +97,14 @@ public final class Config
 	public static final String VALAKAS_CONFIG = "./config/bosses/Valakas.ini";
 	public static final String VAN_HALTER_CONFIG = "./config/bosses/VanHalter.ini";
 	public static final String ZAKEN_CONFIG = "./config/bosses/Zaken.ini";
-	
+
 	// hexid
 	public static final String HEXID_FILE = "./config/hexid/hexid.txt";
-	
+
 	// main
+	public static boolean AUTO_SHOTS_FREE;
+	/** Regras {peso (-1 = qualquer), enchant mínimo, efeito} */
+	public static final List<int[]> SHOT_EFFECT_RULES = new ArrayList<>();
 	public static final String CHARACTER_CONFIG_FILE = "./config/main/Character.ini";
 	public static final String CHAT_FILTER_FILE = "./config/main/chatfilter.txt";
 	public static final String CH_SIEGE_FILE = "./config/main/ConquerableHallSiege.ini";
@@ -125,7 +127,7 @@ public final class Config
 	public static final String RATES_CONFIG_FILE = "./config/main/Rates.ini";
 	public static final String SIEGE_CONFIGURATION_FILE = "./config/main/Siege.ini";
 	public static final String TW_CONFIGURATION_FILE = "./config/main/TerritoryWar.ini";
-	
+
 	// network
 	public static final String CLIENT_PACKETS_FILE = "./config/network/ClientPackets.ini";
 	public static final String IP_CONFIG_FILE = "./config/network/ipconfig.xml";
@@ -134,16 +136,16 @@ public final class Config
 	public static final String CONFIGURATION_FILE = "./config/network/Server.ini";
 	public static final String SERVER_PACKETS_FILE = "./config/network/ServerPackets.ini";
 	public static final String TELNET_FILE = "./config/network/Telnet.ini";
-	
+
 	/** Network settings */
 	public static SelectorConfig SELECTOR_CONFIG = new SelectorConfig();
-	
+
 	// sunrise
 	public static final String CHAMPION_MOBS_CONFIG = "./config/sunrise/ChampionMobs.ini";
-	
+
 	// elemental
 	public static final String ELEMENTAL_FILE = "./config/extra/elemental/auction.ini";
-	
+
 	// --------------------------------------------------
 	// L2J Variable Definitions
 	// --------------------------------------------------
@@ -285,7 +287,7 @@ public final class Config
 	public static String[] FORBIDDEN_NAMES;
 	public static boolean SILENCE_MODE_EXCLUDE;
 	public static boolean ALT_VALIDATE_TRIGGER_SKILLS;
-	
+
 	// --------------------------------------------------
 	// ClanHall Settings
 	// --------------------------------------------------
@@ -340,7 +342,7 @@ public final class Config
 	public static int CH_FRONT1_FEE;
 	public static int CH_FRONT2_FEE;
 	public static boolean CH_BUFF_FREE;
-	
+
 	// --------------------------------------------------
 	// Castle Settings
 	// --------------------------------------------------
@@ -373,7 +375,7 @@ public final class Config
 	public static int TRAP_UPGRADE_PRICE2;
 	public static int TRAP_UPGRADE_PRICE3;
 	public static int TRAP_UPGRADE_PRICE4;
-	
+
 	// --------------------------------------------------
 	// Fortress Settings
 	// --------------------------------------------------
@@ -397,7 +399,7 @@ public final class Config
 	public static int FS_MAX_SUPPLY_LEVEL;
 	public static int FS_FEE_FOR_CASTLE;
 	public static int FS_MAX_OWN_TIME;
-	
+
 	// --------------------------------------------------
 	// Feature Settings
 	// --------------------------------------------------
@@ -444,7 +446,7 @@ public final class Config
 	public static int CLAN_LEVEL_11_REQUIREMENT;
 	public static boolean ALLOW_WYVERN_ALWAYS;
 	public static boolean ALLOW_WYVERN_DURING_SIEGE;
-	
+
 	// --------------------------------------------------
 	// General Settings
 	// --------------------------------------------------
@@ -666,7 +668,7 @@ public final class Config
 	public static long KNOWNLIST_UPDATE_INTERVAL;
 	public static int KNOWNBASE_DISTANCE_WATCH;
 	public static int KNOWNBASE_DISTANCE_FORGET;
-	
+
 	// --------------------------------------------------
 	// Drops Settings
 	// --------------------------------------------------
@@ -680,7 +682,7 @@ public final class Config
 	public static int LOOT_RAIDS_PRIVILEGE_INTERVAL;
 	public static int LOOT_RAIDS_PRIVILEGE_CC_SIZE;
 	public static boolean DROP_LASTATTACKERISMAXDAMAGER;
-	
+
 	// --------------------------------------------------
 	// Instances Settings
 	// --------------------------------------------------
@@ -688,7 +690,7 @@ public final class Config
 	public static boolean RESTORE_PLAYER_INSTANCE;
 	public static boolean ALLOW_SUMMON_IN_INSTANCE;
 	public static int EJECT_DEAD_PLAYER_TIME;
-	
+
 	// --------------------------------------------------
 	// Champion mobs Settings
 	// --------------------------------------------------
@@ -713,7 +715,7 @@ public final class Config
 	public static int L2JMOD_CHAMPION_REWARD_QTY;
 	public static boolean L2JMOD_CHAMPION_ENABLE_VITALITY;
 	public static boolean L2JMOD_CHAMPION_ENABLE_IN_INSTANCES;
-	
+
 	// --------------------------------------------------
 	// L2JMods Settings
 	// --------------------------------------------------
@@ -734,25 +736,25 @@ public final class Config
 	// ----------------------------------------------------------------------------------------------------------
 	public static String DISABLE_BOW_CLASSES_STRING;
 	public static ArrayList<Integer> DISABLE_BOW_CLASSES = new ArrayList<>();
-	
+
 	public static String DISABLE_DUAL_CLASSES_STRING;
 	public static ArrayList<Integer> DISABLE_DUAL_CLASSES = new ArrayList<>();
-	
+
 	public static String DISABLE_DAGGER_CLASSES_STRING;
 	public static ArrayList<Integer> DISABLE_DAGGER_CLASSES = new ArrayList<>();
 	// ----------------------------------------------------------------------------------------------------------
 	public static String DISABLE_ROBE_CLASSES_STRING;
 	public static ArrayList<Integer> DISABLE_ROBE_CLASSES = new ArrayList<>();
-	
+
 	public static String DISABLE_LIGHT_CLASSES_STRING;
 	public static ArrayList<Integer> DISABLE_LIGHT_CLASSES = new ArrayList<>();
-	
+
 	public static String DISABLE_HEAVY_CLASSES_STRING;
 	public static ArrayList<Integer> DISABLE_HEAVY_CLASSES = new ArrayList<>();
-	
+
 	public static String DISABLE_SHIELD_CLASSES_STRING;
 	public static ArrayList<Integer> DISABLE_SHIELD_CLASSES = new ArrayList<>();
-	
+
 	// ----------------------------------------------------------------------------------------------------------
 	public static boolean L2JMOD_ALLOW_WEDDING;
 	public static boolean L2JMOD_DRESS_ME_ENABLED;
@@ -809,7 +811,7 @@ public final class Config
 	public static int L2JMOD_DUALBOX_CHECK_MAX_L2EVENT_PARTICIPANTS_PER_IP;
 	public static Map<Integer, Integer> L2JMOD_DUALBOX_CHECK_WHITELIST;
 	public static boolean L2JMOD_ALLOW_CHANGE_PASSWORD;
-	
+
 	// --------------------------------------------------
 	// NPC Settings
 	// --------------------------------------------------
@@ -851,7 +853,7 @@ public final class Config
 	public static int INVENTORY_MAXIMUM_PET;
 	public static double PET_HP_REGEN_MULTIPLIER;
 	public static double PET_MP_REGEN_MULTIPLIER;
-	
+
 	// --------------------------------------------------
 	// PvP Settings
 	// --------------------------------------------------
@@ -862,7 +864,7 @@ public final class Config
 	public static String KARMA_NONDROPPABLE_ITEMS;
 	public static int[] KARMA_LIST_NONDROPPABLE_PET_ITEMS;
 	public static int[] KARMA_LIST_NONDROPPABLE_ITEMS;
-	
+
 	// --------------------------------------------------
 	// Rate Settings
 	// --------------------------------------------------
@@ -911,7 +913,7 @@ public final class Config
 	public static int KARMA_RATE_DROP_ITEM;
 	public static int KARMA_RATE_DROP_EQUIP;
 	public static int KARMA_RATE_DROP_EQUIP_WEAPON;
-	
+
 	// --------------------------------------------------
 	// Seven Signs Settings
 	// --------------------------------------------------
@@ -939,7 +941,7 @@ public final class Config
 	public static int SSQ_DAWN_TICKET_BUNDLE;
 	public static int SSQ_MANORS_AGREEMENT_ID;
 	public static int SSQ_JOIN_DAWN_ADENA_FEE;
-	
+
 	// --------------------------------------------------
 	// Server Settings
 	// --------------------------------------------------
@@ -969,14 +971,14 @@ public final class Config
 	public static List<Integer> PROTOCOL_LIST;
 	public static boolean LOGIN_SERVER_SCHEDULE_RESTART;
 	public static long LOGIN_SERVER_SCHEDULE_RESTART_TIME;
-	
+
 	// --------------------------------------------------
 	// Client Packets Settings
 	// --------------------------------------------------
 	public static int MOVE_PACKET_DELAY;
 	public static int ATTACK_PACKET_DELAY;
 	public static int REQUEST_MAGIC_PACKET_DELAY;
-	
+
 	// --------------------------------------------------
 	// Server Packets Settings
 	// --------------------------------------------------
@@ -985,7 +987,7 @@ public final class Config
 	public static int effects_packetsDelay;
 	public static int stats_update_packetsDelay;
 	public static int moveToPawn_packetsDelay;
-	
+
 	// --------------------------------------------------
 	// Vitality Settings
 	// --------------------------------------------------
@@ -1003,7 +1005,7 @@ public final class Config
 	public static float RATE_VITALITY_GAIN;
 	public static float RATE_RECOVERY_ON_RECONNECT;
 	public static int STARTING_VITALITY_POINTS;
-	
+
 	// --------------------------------------------------
 	// No classification assigned to the following yet
 	// --------------------------------------------------
@@ -1015,12 +1017,12 @@ public final class Config
 	public static List<String> GAME_SERVER_HOSTS;
 	public static int PVP_NORMAL_TIME;
 	public static int PVP_PVP_TIME;
-	
+
 	// --------------------------------------------------
 	// ItemMall Settings
 	// --------------------------------------------------
 	public static int GAME_POINT_ITEM_ID;
-	
+
 	// --------------------------------------------------
 	// Debug Settings
 	// --------------------------------------------------
@@ -1044,7 +1046,7 @@ public final class Config
 	public static boolean ALT_DEV_NO_SPAWNS;
 	public static boolean ALT_DEV_SHOW_QUESTS_LOAD_IN_LOGS;
 	public static boolean ALT_DEV_SHOW_SCRIPTS_LOAD_IN_LOGS;
-	
+
 	// --------------------------------------------------
 	// Geodata Settings
 	// --------------------------------------------------
@@ -1064,17 +1066,14 @@ public final class Config
 	public static boolean TRY_LOAD_UNSPECIFIED_REGIONS;
 	public static Map<String, Boolean> GEODATA_REGIONS;
 	public static boolean ENABLE_FALLING_DAMAGE;
-	
-	public static enum IdFactoryType
-	{
-		Compaction,
-		BitSet,
-		Stack
+
+	public static enum IdFactoryType {
+		Compaction, BitSet, Stack
 	}
-	
+
 	public static IdFactoryType IDFACTORY_TYPE;
 	public static boolean BAD_ID_CHECKING;
-	
+
 	public static double ENCHANT_CHANCE_ELEMENT_STONE;
 	public static double ENCHANT_CHANCE_ELEMENT_CRYSTAL;
 	public static double ENCHANT_CHANCE_ELEMENT_JEWEL;
@@ -1113,7 +1112,7 @@ public final class Config
 	public static int NORMAL_CONNECTION_TIME;
 	public static int FAST_CONNECTION_TIME;
 	public static int MAX_CONNECTION_PER_IP;
-	
+
 	// --------------------------------------------------
 	// GrandBoss Settings
 	// --------------------------------------------------
@@ -1123,7 +1122,7 @@ public final class Config
 	public static int ANTHARAS_WAIT_TIME;
 	public static int ANTHARAS_SPAWN_INTERVAL;
 	public static int ANTHARAS_SPAWN_RANDOM;
-	
+
 	// --------------------------------------------------
 	// Valakas
 	// --------------------------------------------------
@@ -1131,32 +1130,32 @@ public final class Config
 	public static int VALAKAS_WAIT_TIME;
 	public static int VALAKAS_SPAWN_INTERVAL;
 	public static int VALAKAS_SPAWN_RANDOM;
-	
+
 	// --------------------------------------------------
 	// Baium
 	// --------------------------------------------------
 	public static int BAIUM_SPAWN_INTERVAL;
 	public static int BAIUM_SPAWN_RANDOM;
-	
+
 	// --------------------------------------------------
 	// Core
 	// --------------------------------------------------
 	public static int CORE_SPAWN_INTERVAL;
 	public static int CORE_SPAWN_RANDOM;
-	
+
 	// --------------------------------------------------
 	// Offen
 	// --------------------------------------------------
 	public static int ORFEN_SPAWN_INTERVAL;
 	public static int ORFEN_SPAWN_RANDOM;
-	
+
 	// --------------------------------------------------
 	// Queen Ant
 	// --------------------------------------------------
 	public static int QUEEN_ANT_SPAWN_INTERVAL;
 	public static int QUEEN_ANT_SPAWN_RANDOM;
 	public static int QUEEN_ANT_CHAR_ENTER_LEVEL_RESTRICTION;
-	
+
 	// --------------------------------------------------
 	// Zaken
 	// --------------------------------------------------
@@ -1168,20 +1167,20 @@ public final class Config
 	public static int ZAKEN_MAX_MEMBERS_DAYTIME_83;
 	public static int ZAKEN_MINMEMBERS_NIGHTTIME;
 	public static int ZAKEN_MAXMEMBERS_NIGHTTIME;
-	
+
 	// --------------------------------------------------
 	// Beleth
 	// --------------------------------------------------
 	public static int BELETH_MIN_PLAYERS;
 	public static int BELETH_SPAWN_INTERVAL;
 	public static int BELETH_SPAWN_RANDOM;
-	
+
 	// --------------------------------------------------
 	// Sailren
 	// --------------------------------------------------
 	public static int INTERVAL_OF_SAILREN_SPAWN;
 	public static int RANDOM_OF_SAILREN_SPAWN;
-	
+
 	// --------------------------------------------------
 	// Van Halter
 	// --------------------------------------------------
@@ -1194,7 +1193,7 @@ public final class Config
 	public static int HPH_CALLROYALGUARDHELPERINTERVAL;
 	public static int HPH_INTERVALOFDOOROFALTER;
 	public static int HPH_TIMEOFLOCKUPDOOROFALTAR;
-	
+
 	// --------------------------------------------------
 	// Freya
 	// --------------------------------------------------
@@ -1204,21 +1203,21 @@ public final class Config
 	public static int MAX_PLAYERS_TO_EASY;
 	public static int MIN_PLAYER_LEVEL_TO_HARD;
 	public static int MIN_PLAYER_LEVEL_TO_EASY;
-	
+
 	// --------------------------------------------------
 	// Frintezza
 	// --------------------------------------------------
 	public static int MIN_PLAYER_TO_FE;
 	public static int MAX_PLAYER_TO_FE;
 	public static int MIN_LEVEL_TO_FE;
-	
+
 	// --------------------------------------------------
 	// Tiat
 	// --------------------------------------------------
 	public static int MIN_PLAYER_TO_TIAT;
 	public static int MAX_PLAYER_TO_TIAT;
 	public static int MIN_LEVEL_TO_TIAT;
-	
+
 	// --------------------------------------------------
 	// Ekimus
 	// --------------------------------------------------
@@ -1231,20 +1230,20 @@ public final class Config
 	public static int HEART_ATTACK_MAX_PLAYERS;
 	public static int HEART_DEFENCE_MIN_PLAYERS;
 	public static int HEART_DEFENCE_MAX_PLAYERS;
-	
+
 	// --------------------------------------------------
 	// Blood Altars
 	// --------------------------------------------------
 	public static int CHANGE_STATUS;
 	public static int CHANCE_SPAWN;
 	public static int RESPAWN_TIME;
-	
+
 	// --------------------------------------------------
 	// Gracia Seeds Settings
 	// --------------------------------------------------
 	public static int SOD_TIAT_KILL_COUNT;
 	public static long SOD_STAGE_2_LENGTH;
-	
+
 	// --------------------------------------------------
 	// Hunting bonus Settings
 	// --------------------------------------------------
@@ -1256,12 +1255,12 @@ public final class Config
 	public static int HUNTING_BONUS_EFFECT_TIME;
 	public static boolean HUNTING_BONUS_EXTRA_POINTS;
 	public static boolean HUNTING_BONUS_EXTRA_POINTS_ALL_TIME;
-	
+
 	// --------------------------------------------------
 	// Chatfilter Settings
 	// --------------------------------------------------
 	public static ArrayList<String> FILTER_LIST;
-	
+
 	// --------------------------------------------------
 	// Email Settings
 	// --------------------------------------------------
@@ -1278,7 +1277,7 @@ public final class Config
 	public static String EMAIL_SYS_ADDRESS;
 	public static String EMAIL_SYS_SELECTQUERY;
 	public static String EMAIL_SYS_DBFIELD;
-	
+
 	// --------------------------------------------------
 	// Conquerable Halls Settings
 	// --------------------------------------------------
@@ -1288,13 +1287,13 @@ public final class Config
 	public static boolean CHS_ENABLE_FAME;
 	public static int CHS_FAME_AMOUNT;
 	public static int CHS_FAME_FREQUENCY;
-	
+
 	// --------------------------------------------------
 	// Customs
 	// --------------------------------------------------
- 	public static boolean ENABLE_LEVEL_CHATS;
- 	public static int LEVEL_ALL_CHAT;
- 	public static int LEVEL_PM_CHAT;
+	public static boolean ENABLE_LEVEL_CHATS;
+	public static int LEVEL_ALL_CHAT;
+	public static int LEVEL_PM_CHAT;
 	public static int LEVEL_SHOUT_CHAT;
 	public static int LEVEL_TRADE_CHAT;
 	public static int LEVEL_HERO_CHAT;
@@ -1304,33 +1303,51 @@ public final class Config
 	public static String TRADE_MSG;
 	public static String HERO_MSG;
 
-
 	// --------------------------------------------------
 	// Elemental Settings
 	// --------------------------------------------------
 	public static boolean AUCTION_HOUSE_ONLY_PEACE_ZONE;
 	public static double AUCTION_HOUSE_SALE_FEE;
-	
+
+	private static void loadShotEffectRules(String value) {
+		SHOT_EFFECT_RULES.clear();
+		for (String entry : value.split(";")) {
+			if (entry.isBlank()) {
+				continue;
+			}
+
+			try {
+				final String[] part = entry.split(",");
+				final int weight = part[0].trim().equals("*") ? -1 : Integer.parseInt(part[0].trim());
+				final int enchant = Integer.parseInt(part[1].trim());
+				final int effect = Math.max(0, Math.min(Integer.parseInt(part[2].trim()), 5));
+				SHOT_EFFECT_RULES.add(new int[] { weight, enchant, effect });
+			} catch (RuntimeException e) {
+				System.err.println("ShotEffectByEnchant: regra ignorada: " + entry);
+			}
+		}
+	}
+
 	/**
 	 * This class initializes all global variables for configuration.<br>
-	 * If the key doesn't appear in properties file, a default value is set by this class. {@link #CONFIGURATION_FILE} (properties file) for configuring your server.
+	 * If the key doesn't appear in properties file, a default value is set by this
+	 * class. {@link #CONFIGURATION_FILE} (properties file) for configuring your
+	 * server.
 	 */
-	public static void load()
-	{
-		if (Server.serverMode == Server.MODE_GAMESERVER)
-		{
+	public static void load() {
+		if (Server.serverMode == Server.MODE_GAMESERVER) {
 			final PropertiesParser serverSettings = new PropertiesParser(CONFIGURATION_FILE);
-			
+
 			ENABLE_UPNP = serverSettings.getBoolean("EnableUPnP", true);
 			GAMESERVER_HOSTNAME = serverSettings.getString("GameserverHostname", "*");
 			PORT_GAME = serverSettings.getInt("GameserverPort", 7777);
-			
+
 			GAME_SERVER_LOGIN_PORT = serverSettings.getInt("LoginPort", 9014);
 			GAME_SERVER_LOGIN_HOST = serverSettings.getString("LoginHost", "127.0.0.1");
-			
+
 			REQUEST_ID = serverSettings.getInt("RequestServerID", 0);
 			ACCEPT_ALTERNATE_ID = serverSettings.getBoolean("AcceptAlternateID", true);
-			
+
 			DATABASE_DRIVER = serverSettings.getString("Driver", "com.mysql.jdbc.Driver");
 			DATABASE_URL = serverSettings.getString("URL", "jdbc:mysql://localhost/l2jsunrise");
 			DATABASE_LOGIN = serverSettings.getString("Login", "root");
@@ -1338,46 +1355,40 @@ public final class Config
 			DATABASE_MAX_CONNECTIONS = serverSettings.getInt("MaximumDbConnections", 10);
 			DATABASE_MAX_IDLE_TIME = serverSettings.getInt("MaximumDbIdleTime", 0);
 			DATABASE_IDLE_TEST_PERIOD = serverSettings.getInt("IdleConnectionTestPeriod", 60);
-			
-			try
-			{
-				DATAPACK_ROOT = new File(serverSettings.getString("DatapackRoot", ".").replaceAll("\\\\", "/")).getCanonicalFile();
-			}
-			catch (IOException e)
-			{
+
+			try {
+				DATAPACK_ROOT = new File(serverSettings.getString("DatapackRoot", ".").replaceAll("\\\\", "/"))
+						.getCanonicalFile();
+			} catch (IOException e) {
 				_log.warn("Error setting datapack root!", e);
 				DATAPACK_ROOT = new File(".");
 			}
-			
+
 			CNAME_TEMPLATE = serverSettings.getString("CnameTemplate", "[A-Za-z0-9]{2,16}");
 			PET_NAME_TEMPLATE = serverSettings.getString("PetNameTemplate", "[A-Za-z0-9]{2,16}");
 			CLAN_NAME_TEMPLATE = serverSettings.getString("ClanNameTemplate", "[A-Za-z0-9]{2,16}");
-			
+
 			MAX_CHARACTERS_NUMBER_PER_ACCOUNT = serverSettings.getInt("CharMaxNumber", 7);
 			MAXIMUM_ONLINE_USERS = serverSettings.getInt("MaximumOnlineUsers", 100);
-			
+
 			String[] protocols = serverSettings.getString("AllowedProtocolRevisions", "267;268;271;273").split(";");
 			PROTOCOL_LIST = new ArrayList<>(protocols.length);
-			for (String protocol : protocols)
-			{
-				try
-				{
+			for (String protocol : protocols) {
+				try {
 					PROTOCOL_LIST.add(Integer.parseInt(protocol.trim()));
-				}
-				catch (NumberFormatException e)
-				{
+				} catch (NumberFormatException e) {
 					_log.warn("Wrong config protocol version: " + protocol + ". Skipped.");
 				}
 			}
-			
+
 			// Hosts and Subnets
 			IPConfigData ipcd = new IPConfigData();
 			GAME_SERVER_SUBNETS = ipcd.getSubnets();
 			GAME_SERVER_HOSTS = ipcd.getHosts();
-			
+
 			// Load Feature L2Properties file (if exists)
 			final PropertiesParser Feature = new PropertiesParser(FEATURE_CONFIG_FILE);
-			
+
 			CH_TELE_FEE_RATIO = Feature.getLong("ClanHallTeleportFunctionFeeRatio", 604800000);
 			CH_TELE1_FEE = Feature.getInt("ClanHallTeleportFunctionFeeLvl1", 7000);
 			CH_TELE2_FEE = Feature.getInt("ClanHallTeleportFunctionFeeLvl2", 14000);
@@ -1430,10 +1441,8 @@ public final class Config
 			CH_FRONT2_FEE = Feature.getInt("ClanHallFrontPlatformFunctionFeeLvl2", 4000);
 			CH_BUFF_FREE = Feature.getBoolean("AltClanHallMpBuffFree", false);
 			SIEGE_HOUR_LIST = new ArrayList<>();
-			for (String hour : Feature.getString("SiegeHourList", "").split(","))
-			{
-				if (Util.isDigit(hour))
-				{
+			for (String hour : Feature.getString("SiegeHourList", "").split(",")) {
+				if (Util.isDigit(hour)) {
 					SIEGE_HOUR_LIST.add(Integer.parseInt(hour));
 				}
 			}
@@ -1452,7 +1461,7 @@ public final class Config
 			CS_EXPREG_FEE_RATIO = Feature.getLong("CastleExpRegenerationFunctionFeeRatio", 604800000);
 			CS_EXPREG1_FEE = Feature.getInt("CastleExpRegenerationFeeLvl1", 63000);
 			CS_EXPREG2_FEE = Feature.getInt("CastleExpRegenerationFeeLvl2", 70000);
-			
+
 			OUTER_DOOR_UPGRADE_PRICE2 = Feature.getInt("OuterDoorUpgradePriceLvl2", 3000000);
 			OUTER_DOOR_UPGRADE_PRICE3 = Feature.getInt("OuterDoorUpgradePriceLvl3", 4000000);
 			OUTER_DOOR_UPGRADE_PRICE5 = Feature.getInt("OuterDoorUpgradePriceLvl5", 5000000);
@@ -1466,7 +1475,7 @@ public final class Config
 			TRAP_UPGRADE_PRICE2 = Feature.getInt("TrapUpgradePriceLvl2", 4000000);
 			TRAP_UPGRADE_PRICE3 = Feature.getInt("TrapUpgradePriceLvl3", 5000000);
 			TRAP_UPGRADE_PRICE4 = Feature.getInt("TrapUpgradePriceLvl4", 6000000);
-			
+
 			FS_TELE_FEE_RATIO = Feature.getLong("FortressTeleportFunctionFeeRatio", 604800000);
 			FS_TELE1_FEE = Feature.getInt("FortressTeleportFunctionFeeLvl1", 1000);
 			FS_TELE2_FEE = Feature.getInt("FortressTeleportFunctionFeeLvl2", 10000);
@@ -1487,7 +1496,7 @@ public final class Config
 			FS_MAX_SUPPLY_LEVEL = Feature.getInt("FortressMaxSupplyLevel", 6);
 			FS_FEE_FOR_CASTLE = Feature.getInt("FortressFeeForCastle", 25000);
 			FS_MAX_OWN_TIME = Feature.getInt("FortressMaximumOwnTime", 168);
-			
+
 			ALT_GAME_CASTLE_DAWN = Feature.getBoolean("AltCastleForDawn", true);
 			ALT_GAME_CASTLE_DUSK = Feature.getBoolean("AltCastleForDusk", true);
 			ALT_GAME_REQUIRE_CLAN_CASTLE = Feature.getBoolean("AltRequireClanCastle", false);
@@ -1507,13 +1516,13 @@ public final class Config
 			ALT_SIEGE_DUSK_GATES_MDEF_MULT = Feature.getDouble("AltDuskGatesMdefMult", 0.8);
 			ALT_STRICT_SEVENSIGNS = Feature.getBoolean("StrictSevenSigns", true);
 			ALT_SEVENSIGNS_LAZY_UPDATE = Feature.getBoolean("AltSevenSignsLazyUpdate", true);
-			
+
 			SSQ_DAWN_TICKET_QUANTITY = Feature.getInt("SevenSignsDawnTicketQuantity", 300);
 			SSQ_DAWN_TICKET_PRICE = Feature.getInt("SevenSignsDawnTicketPrice", 1000);
 			SSQ_DAWN_TICKET_BUNDLE = Feature.getInt("SevenSignsDawnTicketBundle", 10);
 			SSQ_MANORS_AGREEMENT_ID = Feature.getInt("SevenSignsManorsAgreementId", 6388);
 			SSQ_JOIN_DAWN_ADENA_FEE = Feature.getInt("SevenSignsJoinDawnFee", 50000);
-			
+
 			TAKE_FORT_POINTS = Feature.getInt("TakeFortPoints", 200);
 			LOOSE_FORT_POINTS = Feature.getInt("LooseFortPoints", 0);
 			TAKE_CASTLE_POINTS = Feature.getInt("TakeCastlePoints", 1500);
@@ -1557,10 +1566,12 @@ public final class Config
 			CLAN_LEVEL_11_REQUIREMENT = Feature.getInt("ClanLevel11Requirement", 170);
 			ALLOW_WYVERN_ALWAYS = Feature.getBoolean("AllowRideWyvernAlways", false);
 			ALLOW_WYVERN_DURING_SIEGE = Feature.getBoolean("AllowRideWyvernDuringSiege", true);
-			
+
 			// Load Character L2Properties file (if exists)
 			final PropertiesParser Character = new PropertiesParser(CHARACTER_CONFIG_FILE);
-			
+			AUTO_SHOTS_FREE = Character.getBoolean("AutoShotsFree", false);
+			loadShotEffectRules(Character.getString("ShotEffectByEnchant", ""));
+
 			ALT_GAME_DELEVEL = Character.getBoolean("Delevel", true);
 			DECREASE_SKILL_LEVEL = Character.getBoolean("DecreaseSkillOnDelevel", true);
 			MAX_LEVEL_DIFF_CAN_KEEP_SKILL_LVL = Character.getInt("MaxLvlDiffCanKeepSkillLvl", 9);
@@ -1576,30 +1587,24 @@ public final class Config
 			ENABLE_MODIFY_SKILL_DURATION = Character.getBoolean("EnableModifySkillDuration", false);
 			RETAIL_SKILL_REUSE = Character.getBoolean("RetailSkillReuse", true);
 			RETAIL_FAKE_DEATH = Character.getBoolean("RetailFakeDeath", true);
-			
+
 			// Create Map only if enabled
-			if (ENABLE_MODIFY_SKILL_DURATION)
-			{
+			if (ENABLE_MODIFY_SKILL_DURATION) {
 				String[] propertySplit = Character.getString("SkillDurationList", "").split(";");
 				SKILL_DURATION_LIST = new HashMap<>(propertySplit.length);
-				for (String skill : propertySplit)
-				{
+				for (String skill : propertySplit) {
 					String[] skillSplit = skill.split(",");
-					if (skillSplit.length != 2)
-					{
-						_log.warn(StringUtil.concat("[SkillDurationList]: invalid config property -> SkillDurationList \"", skill, "\""));
-					}
-					else
-					{
-						try
-						{
+					if (skillSplit.length != 2) {
+						_log.warn(StringUtil.concat(
+								"[SkillDurationList]: invalid config property -> SkillDurationList \"", skill, "\""));
+					} else {
+						try {
 							SKILL_DURATION_LIST.put(Integer.parseInt(skillSplit[0]), Integer.parseInt(skillSplit[1]));
-						}
-						catch (NumberFormatException nfe)
-						{
-							if (!skill.isEmpty())
-							{
-								_log.warn(StringUtil.concat("[SkillDurationList]: invalid config property -> SkillList \"", skillSplit[0], "\"", skillSplit[1]));
+						} catch (NumberFormatException nfe) {
+							if (!skill.isEmpty()) {
+								_log.warn(StringUtil.concat(
+										"[SkillDurationList]: invalid config property -> SkillList \"", skillSplit[0],
+										"\"", skillSplit[1]));
 							}
 						}
 					}
@@ -1607,34 +1612,27 @@ public final class Config
 			}
 			ENABLE_MODIFY_SKILL_REUSE = Character.getBoolean("EnableModifySkillReuse", false);
 			// Create Map only if enabled
-			if (ENABLE_MODIFY_SKILL_REUSE)
-			{
+			if (ENABLE_MODIFY_SKILL_REUSE) {
 				String[] propertySplit = Character.getString("SkillReuseList", "").split(";");
 				SKILL_REUSE_LIST = new HashMap<>(propertySplit.length);
-				for (String skill : propertySplit)
-				{
+				for (String skill : propertySplit) {
 					String[] skillSplit = skill.split(",");
-					if (skillSplit.length != 2)
-					{
-						_log.warn(StringUtil.concat("[SkillReuseList]: invalid config property -> SkillReuseList \"", skill, "\""));
-					}
-					else
-					{
-						try
-						{
+					if (skillSplit.length != 2) {
+						_log.warn(StringUtil.concat("[SkillReuseList]: invalid config property -> SkillReuseList \"",
+								skill, "\""));
+					} else {
+						try {
 							SKILL_REUSE_LIST.put(Integer.parseInt(skillSplit[0]), Integer.parseInt(skillSplit[1]));
-						}
-						catch (NumberFormatException nfe)
-						{
-							if (!skill.isEmpty())
-							{
-								_log.warn(StringUtil.concat("[SkillReuseList]: invalid config property -> SkillList \"", skillSplit[0], "\"", skillSplit[1]));
+						} catch (NumberFormatException nfe) {
+							if (!skill.isEmpty()) {
+								_log.warn(StringUtil.concat("[SkillReuseList]: invalid config property -> SkillList \"",
+										skillSplit[0], "\"", skillSplit[1]));
 							}
 						}
 					}
 				}
 			}
-			
+
 			AUTO_LEARN_SKILLS = Character.getBoolean("AutoLearnSkills", false);
 			AUTO_LEARN_FS_SKILLS = Character.getBoolean("AutoLearnForgottenScrollSkills", false);
 			BUFFS_MAX_AMOUNT = Character.getByte("MaxBuffAmount", (byte) 20);
@@ -1644,8 +1642,10 @@ public final class Config
 			DANCE_CONSUME_ADDITIONAL_MP = Character.getBoolean("DanceConsumeAdditionalMP", true);
 			ALT_STORE_DANCES = Character.getBoolean("AltStoreDances", false);
 			AUTO_LEARN_DIVINE_INSPIRATION = Character.getBoolean("AutoLearnDivineInspiration", false);
-			ALT_GAME_CANCEL_BOW = Character.getString("AltGameCancelByHit", "Cast").equalsIgnoreCase("bow") || Character.getString("AltGameCancelByHit", "Cast").equalsIgnoreCase("all");
-			ALT_GAME_CANCEL_CAST = Character.getString("AltGameCancelByHit", "Cast").equalsIgnoreCase("cast") || Character.getString("AltGameCancelByHit", "Cast").equalsIgnoreCase("all");
+			ALT_GAME_CANCEL_BOW = Character.getString("AltGameCancelByHit", "Cast").equalsIgnoreCase("bow")
+					|| Character.getString("AltGameCancelByHit", "Cast").equalsIgnoreCase("all");
+			ALT_GAME_CANCEL_CAST = Character.getString("AltGameCancelByHit", "Cast").equalsIgnoreCase("cast")
+					|| Character.getString("AltGameCancelByHit", "Cast").equalsIgnoreCase("all");
 			EFFECT_CANCELING = Character.getBoolean("CancelLesserEffect", true);
 			ALT_GAME_MAGICFAILURES = Character.getBoolean("MagicFailures", true);
 			PLAYER_FAKEDEATH_UP_PROTECTION = Character.getInt("PlayerFakeDeathUpProtection", 0);
@@ -1657,8 +1657,7 @@ public final class Config
 			ALLOW_CLASS_MASTERS = Character.getBoolean("AllowClassMasters", false);
 			ALLOW_ENTIRE_TREE = Character.getBoolean("AllowEntireTree", false);
 			ALTERNATE_CLASS_MASTER = Character.getBoolean("AlternateClassMaster", false);
-			if (ALLOW_CLASS_MASTERS || ALTERNATE_CLASS_MASTER)
-			{
+			if (ALLOW_CLASS_MASTERS || ALTERNATE_CLASS_MASTER) {
 				CLASS_MASTER_SETTINGS = new ClassMasterSettings(Character.getString("ConfigClassMaster", ""));
 			}
 			LIFE_CRYSTAL_NEEDED = Character.getBoolean("LifeCrystalNeeded", true);
@@ -1688,7 +1687,8 @@ public final class Config
 			INVENTORY_MAXIMUM_DWARF = Character.getInt("MaximumSlotsForDwarf", 100);
 			INVENTORY_MAXIMUM_GM = Character.getInt("MaximumSlotsForGMPlayer", 250);
 			INVENTORY_MAXIMUM_QUEST_ITEMS = Character.getInt("MaximumSlotsForQuestItems", 100);
-			MAX_ITEM_IN_PACKET = Math.max(INVENTORY_MAXIMUM_NO_DWARF, Math.max(INVENTORY_MAXIMUM_DWARF, INVENTORY_MAXIMUM_GM));
+			MAX_ITEM_IN_PACKET = Math.max(INVENTORY_MAXIMUM_NO_DWARF,
+					Math.max(INVENTORY_MAXIMUM_DWARF, INVENTORY_MAXIMUM_GM));
 			WAREHOUSE_SLOTS_DWARF = Character.getInt("MaximumWarehouseSlotsForDwarf", 120);
 			WAREHOUSE_SLOTS_NO_DWARF = Character.getInt("MaximumWarehouseSlotsForNoDwarf", 100);
 			WAREHOUSE_SLOTS_CLAN = Character.getInt("MaximumWarehouseSlotsForClan", 150);
@@ -1698,14 +1698,15 @@ public final class Config
 			ENCHANT_CHANCE_ELEMENT_CRYSTAL = Character.getDouble("EnchantChanceElementCrystal", 30);
 			ENCHANT_CHANCE_ELEMENT_JEWEL = Character.getDouble("EnchantChanceElementJewel", 20);
 			ENCHANT_CHANCE_ELEMENT_ENERGY = Character.getDouble("EnchantChanceElementEnergy", 10);
-			String[] notenchantable = Character.getString("EnchantBlackList", "7816,7817,7818,7819,7820,7821,7822,7823,7824,7825,7826,7827,7828,7829,7830,7831,13293,13294,13296").split(",");
+			String[] notenchantable = Character.getString("EnchantBlackList",
+					"7816,7817,7818,7819,7820,7821,7822,7823,7824,7825,7826,7827,7828,7829,7830,7831,13293,13294,13296")
+					.split(",");
 			ENCHANT_BLACKLIST = new int[notenchantable.length];
-			for (int i = 0; i < notenchantable.length; i++)
-			{
+			for (int i = 0; i < notenchantable.length; i++) {
 				ENCHANT_BLACKLIST[i] = Integer.parseInt(notenchantable[i]);
 			}
 			Arrays.sort(ENCHANT_BLACKLIST);
-			
+
 			AUGMENTATION_NG_SKILL_CHANCE = Character.getInt("AugmentationNGSkillChance", 15);
 			AUGMENTATION_NG_GLOW_CHANCE = Character.getInt("AugmentationNGGlowChance", 0);
 			AUGMENTATION_MID_SKILL_CHANCE = Character.getInt("AugmentationMidSkillChance", 30);
@@ -1716,45 +1717,43 @@ public final class Config
 			AUGMENTATION_TOP_GLOW_CHANCE = Character.getInt("AugmentationTopGlowChance", 100);
 			AUGMENTATION_BASESTAT_CHANCE = Character.getInt("AugmentationBaseStatChance", 1);
 			AUGMENTATION_ACC_SKILL_CHANCE = Character.getInt("AugmentationAccSkillChance", 0);
-			
+
 			RETAIL_LIKE_AUGMENTATION = Character.getBoolean("RetailLikeAugmentation", true);
 			String[] array = Character.getString("RetailLikeAugmentationNoGradeChance", "55,35,7,3").split(",");
 			RETAIL_LIKE_AUGMENTATION_NG_CHANCE = new int[array.length];
-			for (int i = 0; i < 4; i++)
-			{
+			for (int i = 0; i < 4; i++) {
 				RETAIL_LIKE_AUGMENTATION_NG_CHANCE[i] = Integer.parseInt(array[i]);
 			}
 			array = Character.getString("RetailLikeAugmentationMidGradeChance", "55,35,7,3").split(",");
 			RETAIL_LIKE_AUGMENTATION_MID_CHANCE = new int[array.length];
-			for (int i = 0; i < 4; i++)
-			{
+			for (int i = 0; i < 4; i++) {
 				RETAIL_LIKE_AUGMENTATION_MID_CHANCE[i] = Integer.parseInt(array[i]);
 			}
 			array = Character.getString("RetailLikeAugmentationHighGradeChance", "55,35,7,3").split(",");
 			RETAIL_LIKE_AUGMENTATION_HIGH_CHANCE = new int[array.length];
-			for (int i = 0; i < 4; i++)
-			{
+			for (int i = 0; i < 4; i++) {
 				RETAIL_LIKE_AUGMENTATION_HIGH_CHANCE[i] = Integer.parseInt(array[i]);
 			}
 			array = Character.getString("RetailLikeAugmentationTopGradeChance", "55,35,7,3").split(",");
 			RETAIL_LIKE_AUGMENTATION_TOP_CHANCE = new int[array.length];
-			for (int i = 0; i < 4; i++)
-			{
+			for (int i = 0; i < 4; i++) {
 				RETAIL_LIKE_AUGMENTATION_TOP_CHANCE[i] = Integer.parseInt(array[i]);
 			}
 			RETAIL_LIKE_AUGMENTATION_ACCESSORY = Character.getBoolean("RetailLikeAugmentationAccessory", true);
-			
-			array = Character.getString("AugmentationBlackList", "6656,6657,6658,6659,6660,6661,6662,8191,10170,10314,13740,13741,13742,13743,13744,13745,13746,13747,13748,14592,14593,14594,14595,14596,14597,14598,14599,14600,14664,14665,14666,14667,14668,14669,14670,14671,14672,14801,14802,14803,14804,14805,14806,14807,14808,14809,15282,15283,15284,15285,15286,15287,15288,15289,15290,15291,15292,15293,15294,15295,15296,15297,15298,15299,16025,16026,21712,22173,22174,22175").split(",");
+
+			array = Character.getString("AugmentationBlackList",
+					"6656,6657,6658,6659,6660,6661,6662,8191,10170,10314,13740,13741,13742,13743,13744,13745,13746,13747,13748,14592,14593,14594,14595,14596,14597,14598,14599,14600,14664,14665,14666,14667,14668,14669,14670,14671,14672,14801,14802,14803,14804,14805,14806,14807,14808,14809,15282,15283,15284,15285,15286,15287,15288,15289,15290,15291,15292,15293,15294,15295,15296,15297,15298,15299,16025,16026,21712,22173,22174,22175")
+					.split(",");
 			AUGMENTATION_BLACKLIST = new int[array.length];
-			
-			for (int i = 0; i < array.length; i++)
-			{
+
+			for (int i = 0; i < array.length; i++) {
 				AUGMENTATION_BLACKLIST[i] = Integer.parseInt(array[i]);
 			}
-			
+
 			Arrays.sort(AUGMENTATION_BLACKLIST);
-			
-			ALT_GAME_KARMA_PLAYER_CAN_BE_KILLED_IN_PEACEZONE = Character.getBoolean("AltKarmaPlayerCanBeKilledInPeaceZone", false);
+
+			ALT_GAME_KARMA_PLAYER_CAN_BE_KILLED_IN_PEACEZONE = Character
+					.getBoolean("AltKarmaPlayerCanBeKilledInPeaceZone", false);
 			ALT_GAME_KARMA_PLAYER_CAN_SHOP = Character.getBoolean("AltKarmaPlayerCanShop", true);
 			ALT_GAME_KARMA_PLAYER_CAN_TELEPORT = Character.getBoolean("AltKarmaPlayerCanTeleport", true);
 			ALT_GAME_KARMA_PLAYER_CAN_USE_GK = Character.getBoolean("AltKarmaPlayerCanUseGK", false);
@@ -1777,8 +1776,7 @@ public final class Config
 			ALT_GAME_CREATION_RARE_XPSP_RATE = Character.getDouble("AltGameCreationRareXpSpRate", 2);
 			ALT_BLACKSMITH_USE_RECIPES = Character.getBoolean("AltBlacksmithUseRecipes", true);
 			ALT_CLAN_LEADER_DATE_CHANGE = Character.getInt("AltClanLeaderDateChange", 3);
-			if ((ALT_CLAN_LEADER_DATE_CHANGE < 1) || (ALT_CLAN_LEADER_DATE_CHANGE > 7))
-			{
+			if ((ALT_CLAN_LEADER_DATE_CHANGE < 1) || (ALT_CLAN_LEADER_DATE_CHANGE > 7)) {
 				_log.warn("Wrong value specified for AltClanLeaderDateChange: " + ALT_CLAN_LEADER_DATE_CHANGE);
 				ALT_CLAN_LEADER_DATE_CHANGE = 3;
 			}
@@ -1803,8 +1801,7 @@ public final class Config
 			STARTING_LEVEL = Character.getByte("StartingLevel", (byte) 1);
 			STARTING_SP = Character.getInt("StartingSP", 0);
 			MAX_ADENA = Character.getLong("MaxAdena", 99900000000L);
-			if (MAX_ADENA < 0)
-			{
+			if (MAX_ADENA < 0) {
 				MAX_ADENA = Long.MAX_VALUE;
 			}
 			UNSTUCK_INTERVAL = Character.getInt("UnstuckInterval", 300);
@@ -1812,20 +1809,15 @@ public final class Config
 			PLAYER_SPAWN_PROTECTION = Character.getInt("PlayerSpawnProtection", 0);
 			String[] items = Character.getString("PlayerSpawnProtectionAllowedItems", "0").split(",");
 			SPAWN_PROTECTION_ALLOWED_ITEMS = new ArrayList<>(items.length);
-			for (String item : items)
-			{
+			for (String item : items) {
 				Integer itm = 0;
-				try
-				{
+				try {
 					itm = Integer.parseInt(item);
-				}
-				catch (NumberFormatException nfe)
-				{
+				} catch (NumberFormatException nfe) {
 					_log.warn("Player Spawn Protection: Wrong ItemId passed: " + item);
 					_log.warn(nfe.getMessage());
 				}
-				if (itm != 0)
-				{
+				if (itm != 0) {
 					SPAWN_PROTECTION_ALLOWED_ITEMS.add(itm);
 				}
 			}
@@ -1845,18 +1837,13 @@ public final class Config
 			PARTY_XP_CUTOFF_LEVEL = Character.getInt("PartyXpCutoffLevel", 20);
 			final String[] gaps = Character.getString("PartyXpCutoffGaps", "0,9;10,14;15,99").split(";");
 			PARTY_XP_CUTOFF_GAPS = new int[gaps.length][2];
-			for (int i = 0; i < gaps.length; i++)
-			{
-				PARTY_XP_CUTOFF_GAPS[i] = new int[]
-				{
-					Integer.parseInt(gaps[i].split(",")[0]),
-					Integer.parseInt(gaps[i].split(",")[1])
-				};
+			for (int i = 0; i < gaps.length; i++) {
+				PARTY_XP_CUTOFF_GAPS[i] = new int[] { Integer.parseInt(gaps[i].split(",")[0]),
+						Integer.parseInt(gaps[i].split(",")[1]) };
 			}
 			final String[] percents = Character.getString("PartyXpCutoffGapPercent", "100;30;0").split(";");
 			PARTY_XP_CUTOFF_GAP_PERCENTS = new int[percents.length];
-			for (int i = 0; i < percents.length; i++)
-			{
+			for (int i = 0; i < percents.length; i++) {
 				PARTY_XP_CUTOFF_GAP_PERCENTS[i] = Integer.parseInt(percents[i]);
 			}
 			DISABLE_TUTORIAL = Character.getBoolean("DisableTutorial", false);
@@ -1867,52 +1854,52 @@ public final class Config
 			SILENCE_MODE_EXCLUDE = Character.getBoolean("SilenceModeExclude", false);
 			ALT_VALIDATE_TRIGGER_SKILLS = Character.getBoolean("AltValidateTriggerSkills", false);
 			PLAYER_MOVEMENT_BLOCK_TIME = Character.getInt("NpcTalkBlockingTime", 0) * 1000;
-			
+
 			// Load Instances L2Properties file (if exists)
 			final PropertiesParser instancesSettings = new PropertiesParser(INSTANCES_CONFIG_FILE);
-			
+
 			INSTANCE_FINISH_TIME = 1000 * instancesSettings.getInt("DefaultFinishTime", 300);
 			RESTORE_PLAYER_INSTANCE = instancesSettings.getBoolean("RestorePlayerInstance", false);
 			ALLOW_SUMMON_IN_INSTANCE = instancesSettings.getBoolean("AllowSummonInInstance", false);
 			EJECT_DEAD_PLAYER_TIME = 1000 * instancesSettings.getInt("EjectDeadPlayerTime", 60);
-			
+
 			// Load ClientPackets L2Properties file (if exists)
 			final PropertiesParser clientPacketsSettings = new PropertiesParser(CLIENT_PACKETS_FILE);
-			
+
 			MOVE_PACKET_DELAY = clientPacketsSettings.getInt("MovePacketDelay", 100);
 			ATTACK_PACKET_DELAY = clientPacketsSettings.getInt("AttackPacketDelay", 500);
 			REQUEST_MAGIC_PACKET_DELAY = clientPacketsSettings.getInt("RequestMagicPacketDelay", 50);
-			
+
 			// Load ServerPackets L2Properties file (if exists)
 			final PropertiesParser serverPacketsSettings = new PropertiesParser(SERVER_PACKETS_FILE);
-			
+
 			user_char_info_packetsDelay = serverPacketsSettings.getInt("UserAndCharInfoPacketsDelay", 100);
 			status_update_packetsDelay = serverPacketsSettings.getInt("StatusUpdatePacketsDelay", 50);
 			effects_packetsDelay = serverPacketsSettings.getInt("EffectsPacketsDelay", 333);
 			stats_update_packetsDelay = serverPacketsSettings.getInt("StatsUpdatePacketsDelay", 100);
 			moveToPawn_packetsDelay = serverPacketsSettings.getInt("MoveToPawnPacketsDelay", 30);
-			
+
 			// Load Telnet L2Properties file (if exists)
 			final PropertiesParser telnetSettings = new PropertiesParser(TELNET_FILE);
-			
+
 			IS_TELNET_ENABLED = telnetSettings.getBoolean("EnableTelnet", false);
-			
+
 			// MMO
 			final PropertiesParser mmoSettings = new PropertiesParser(MMO_CONFIG_FILE);
-			
+
 			SELECTOR_CONFIG.SLEEP_TIME = mmoSettings.getLong("SelectorSleepTime", 10L);
 			SELECTOR_CONFIG.INTEREST_DELAY = mmoSettings.getLong("InterestDelay", 30L);
 			SELECTOR_CONFIG.MAX_SEND_PER_PASS = mmoSettings.getInt("MaxSendPerPass", 32);
 			SELECTOR_CONFIG.READ_BUFFER_SIZE = mmoSettings.getInt("ReadBufferSize", 65536);
 			SELECTOR_CONFIG.WRITE_BUFFER_SIZE = mmoSettings.getInt("WriteBufferSize", 131072);
 			SELECTOR_CONFIG.HELPER_BUFFER_COUNT = mmoSettings.getInt("BufferPoolSize", 64);
-			
+
 			// Load IdFactory L2Properties file (if exists)
 			final PropertiesParser IdFactory = new PropertiesParser(ID_CONFIG_FILE);
-			
+
 			IDFACTORY_TYPE = IdFactory.getEnum("IDFactory", IdFactoryType.class, IdFactoryType.BitSet);
 			BAD_ID_CHECKING = IdFactory.getBoolean("BadIdChecking", true);
-			
+
 			// Load General L2Properties file (if exists)
 			final PropertiesParser General = new PropertiesParser(GENERAL_CONFIG_FILE);
 			EVERYBODY_HAS_ADMIN_RIGHTS = General.getBoolean("EverybodyHasAdminRights", false);
@@ -1941,8 +1928,8 @@ public final class Config
 			LOG_CHAT = General.getBoolean("LogChat", false);
 			LOG_AUTO_ANNOUNCEMENTS = General.getBoolean("LogAutoAnnouncements", false);
 			LOG_ITEMS = General.getBoolean("LogItems", false);
-            LOG_ITEMS_DATABASE = General.getBoolean("LogItemsToDatabase", false);
-            LOG_ITEMS_DEBUG = General.getBoolean("LogItemsDebug", false);
+			LOG_ITEMS_DATABASE = General.getBoolean("LogItemsToDatabase", false);
+			LOG_ITEMS_DEBUG = General.getBoolean("LogItemsDebug", false);
 			LOG_ITEMS_SMALL_LOG = General.getBoolean("LogItemsSmallLog", false);
 			LOG_ITEM_ENCHANTS = General.getBoolean("LogItemEnchants", false);
 			LOG_SKILL_ENCHANTS = General.getBoolean("LogSkillEnchants", false);
@@ -1968,8 +1955,7 @@ public final class Config
 			HERB_AUTO_DESTROY_TIME = General.getInt("AutoDestroyHerbTime", 60) * 1000;
 			String[] split = General.getString("ListOfProtectedItems", "0").split(",");
 			LIST_PROTECTED_ITEMS = new ArrayList<>(split.length);
-			for (String id : split)
-			{
+			for (String id : split) {
 				LIST_PROTECTED_ITEMS.add(Integer.parseInt(id));
 			}
 			DATABASE_CLEAN_UP = General.getBoolean("DatabaseCleanUp", true);
@@ -2020,16 +2006,12 @@ public final class Config
 			CHAT_FILTER_CHARS = General.getString("ChatFilterChars", "^_^");
 			String[] propertySplit4 = General.getString("BanChatChannels", "0;1;8;17").trim().split(";");
 			BAN_CHAT_CHANNELS = new int[propertySplit4.length];
-			try
-			{
+			try {
 				int i = 0;
-				for (String chatId : propertySplit4)
-				{
+				for (String chatId : propertySplit4) {
 					BAN_CHAT_CHANNELS[i++] = Integer.parseInt(chatId);
 				}
-			}
-			catch (NumberFormatException nfe)
-			{
+			} catch (NumberFormatException nfe) {
 				_log.warn(nfe.getMessage(), nfe);
 			}
 			ALT_MANOR_REFRESH_TIME = General.getInt("AltManorRefreshTime", 20);
@@ -2053,24 +2035,19 @@ public final class Config
 			FS_TIME_ENTRY = General.getInt("TimeOfEntry", 3);
 			FS_TIME_WARMUP = General.getInt("TimeOfWarmUp", 2);
 			FS_PARTY_MEMBER_COUNT = General.getInt("NumberOfNecessaryPartyMembers", 4);
-			if (FS_TIME_ATTACK <= 0)
-			{
+			if (FS_TIME_ATTACK <= 0) {
 				FS_TIME_ATTACK = 50;
 			}
-			if (FS_TIME_COOLDOWN <= 0)
-			{
+			if (FS_TIME_COOLDOWN <= 0) {
 				FS_TIME_COOLDOWN = 5;
 			}
-			if (FS_TIME_ENTRY <= 0)
-			{
+			if (FS_TIME_ENTRY <= 0) {
 				FS_TIME_ENTRY = 3;
 			}
-			if (FS_TIME_ENTRY <= 0)
-			{
+			if (FS_TIME_ENTRY <= 0) {
 				FS_TIME_ENTRY = 3;
 			}
-			if (FS_TIME_ENTRY <= 0)
-			{
+			if (FS_TIME_ENTRY <= 0) {
 				FS_TIME_ENTRY = 3;
 			}
 			RIFT_MIN_PARTY_SIZE = General.getInt("RiftMinPartySize", 5);
@@ -2103,31 +2080,31 @@ public final class Config
 			CUSTOM_BUYLIST_LOAD = General.getBoolean("CustomBuyListLoad", false);
 			ALT_BIRTHDAY_GIFT = General.getInt("AltBirthdayGift", 22187);
 			ALT_BIRTHDAY_MAIL_SUBJECT = General.getString("AltBirthdayMailSubject", "Happy Birthday!");
-			ALT_BIRTHDAY_MAIL_TEXT = General.getString("AltBirthdayMailText", "Hello Adventurer!! Seeing as you're one year older now, I thought I would send you some birthday cheer :) Please find your birthday pack attached. May these gifts bring you joy and happiness on this very special day." + EOL + EOL + "Sincerely, Alegria");
+			ALT_BIRTHDAY_MAIL_TEXT = General.getString("AltBirthdayMailText",
+					"Hello Adventurer!! Seeing as you're one year older now, I thought I would send you some birthday cheer :) Please find your birthday pack attached. May these gifts bring you joy and happiness on this very special day."
+							+ EOL + EOL + "Sincerely, Alegria");
 			ENABLE_BLOCK_CHECKER_EVENT = General.getBoolean("EnableBlockCheckerEvent", false);
 			MIN_BLOCK_CHECKER_TEAM_MEMBERS = General.getInt("BlockCheckerMinTeamMembers", 2);
-			if (MIN_BLOCK_CHECKER_TEAM_MEMBERS < 1)
-			{
+			if (MIN_BLOCK_CHECKER_TEAM_MEMBERS < 1) {
 				MIN_BLOCK_CHECKER_TEAM_MEMBERS = 1;
-			}
-			else if (MIN_BLOCK_CHECKER_TEAM_MEMBERS > 6)
-			{
+			} else if (MIN_BLOCK_CHECKER_TEAM_MEMBERS > 6) {
 				MIN_BLOCK_CHECKER_TEAM_MEMBERS = 6;
 			}
 			HBCE_FAIR_PLAY = General.getBoolean("HBCEFairPlay", false);
 			HELLBOUND_WITHOUT_QUEST = General.getBoolean("HellboundWithoutQuest", false);
-			
+
 			NORMAL_ENCHANT_COST_MULTIPLIER = General.getInt("NormalEnchantCostMultipiler", 1);
 			SAFE_ENCHANT_COST_MULTIPLIER = General.getInt("SafeEnchantCostMultipiler", 5);
-			
+
 			BOTREPORT_ENABLE = General.getBoolean("EnableBotReportButton", false);
 			BOTREPORT_RESETPOINT_HOUR = General.getString("BotReportPointsResetHour", "00:00").split(":");
 			BOTREPORT_REPORT_DELAY = General.getInt("BotReportDelay", 30) * 60000;
-			BOTREPORT_ALLOW_REPORTS_FROM_SAME_CLAN_MEMBERS = General.getBoolean("AllowReportsFromSameClanMembers", false);
-			
+			BOTREPORT_ALLOW_REPORTS_FROM_SAME_CLAN_MEMBERS = General.getBoolean("AllowReportsFromSameClanMembers",
+					false);
+
 			// Load NPC L2Properties file (if exists)
 			final PropertiesParser NPC = new PropertiesParser(NPC_CONFIG_FILE);
-			
+
 			ANNOUNCE_MAMMON_SPAWN = NPC.getBoolean("AnnounceMammonSpawn", false);
 			ALT_MOB_AGRO_IN_PEACEZONE = NPC.getBoolean("AltMobAgroInPeaceZone", true);
 			ALT_ATTACKABLE_NPCS = NPC.getBoolean("AltAttackableNpcs", true);
@@ -2138,21 +2115,24 @@ public final class Config
 			ENABLE_RANDOM_ENCHANT_EFFECT = NPC.getBoolean("EnableRandomEnchantEffect", false);
 			MIN_NPC_LVL_DMG_PENALTY = NPC.getInt("MinNPCLevelForDmgPenalty", 78);
 			NPC_DMG_PENALTY = parseConfigLine(NPC.getString("DmgPenaltyForLvLDifferences", "0.7, 0.6, 0.6, 0.55"));
-			NPC_CRIT_DMG_PENALTY = parseConfigLine(NPC.getString("CritDmgPenaltyForLvLDifferences", "0.75, 0.65, 0.6, 0.58"));
-			NPC_SKILL_DMG_PENALTY = parseConfigLine(NPC.getString("SkillDmgPenaltyForLvLDifferences", "0.8, 0.7, 0.65, 0.62"));
+			NPC_CRIT_DMG_PENALTY = parseConfigLine(
+					NPC.getString("CritDmgPenaltyForLvLDifferences", "0.75, 0.65, 0.6, 0.58"));
+			NPC_SKILL_DMG_PENALTY = parseConfigLine(
+					NPC.getString("SkillDmgPenaltyForLvLDifferences", "0.8, 0.7, 0.65, 0.62"));
 			MIN_NPC_LVL_MAGIC_PENALTY = NPC.getInt("MinNPCLevelForMagicPenalty", 78);
-			NPC_SKILL_CHANCE_PENALTY = parseConfigLine(NPC.getString("SkillChancePenaltyForLvLDifferences", "2.5, 3.0, 3.25, 3.5"));
+			NPC_SKILL_CHANCE_PENALTY = parseConfigLine(
+					NPC.getString("SkillChancePenaltyForLvLDifferences", "2.5, 3.0, 3.25, 3.5"));
 			DEFAULT_CORPSE_TIME = NPC.getInt("DefaultCorpseTime", 7);
 			SPOILED_CORPSE_EXTEND_TIME = NPC.getInt("SpoiledCorpseExtendTime", 10);
 			RAID_BOSS_DECAY_TIME = NPC.getInt("RaidBossDecayTime", 30);
-			CORPSE_CONSUME_SKILL_ALLOWED_TIME_BEFORE_DECAY = NPC.getInt("CorpseConsumeSkillAllowedTimeBeforeDecay", 2000);
+			CORPSE_CONSUME_SKILL_ALLOWED_TIME_BEFORE_DECAY = NPC.getInt("CorpseConsumeSkillAllowedTimeBeforeDecay",
+					2000);
 			ENABLE_DROP_VITALITY_HERBS = NPC.getBoolean("EnableVitalityHerbs", true);
 			GUARD_ATTACK_AGGRO_MOB = NPC.getBoolean("GuardAttackAggroMob", false);
 			ALLOW_WYVERN_UPGRADER = NPC.getBoolean("AllowWyvernUpgrader", false);
 			String[] listPetRentNpc = NPC.getString("ListPetRentNpc", "30827").split(",");
 			LIST_PET_RENT_NPC = new ArrayList<>(listPetRentNpc.length);
-			for (String id : listPetRentNpc)
-			{
+			for (String id : listPetRentNpc) {
 				LIST_PET_RENT_NPC.add(Integer.valueOf(id));
 			}
 			RAID_HP_REGEN_MULTIPLIER = NPC.getDouble("RaidHpRegenMultiplier", 100) / 100;
@@ -2166,27 +2146,25 @@ public final class Config
 			RAID_MINION_RESPAWN_TIMER = NPC.getInt("RaidMinionRespawnTime", 300000);
 			String[] propertySplit = NPC.getString("CustomMinionsRespawnTime", "").split(";");
 			MINIONS_RESPAWN_TIME = new HashMap<>(propertySplit.length);
-			for (String prop : propertySplit)
-			{
+			for (String prop : propertySplit) {
 				String[] propSplit = prop.split(",");
-				if (propSplit.length != 2)
-				{
-					_log.warn(StringUtil.concat("[CustomMinionsRespawnTime]: invalid config property -> CustomMinionsRespawnTime \"", prop, "\""));
+				if (propSplit.length != 2) {
+					_log.warn(StringUtil.concat(
+							"[CustomMinionsRespawnTime]: invalid config property -> CustomMinionsRespawnTime \"", prop,
+							"\""));
 				}
-				
-				try
-				{
+
+				try {
 					MINIONS_RESPAWN_TIME.put(Integer.valueOf(propSplit[0]), Integer.valueOf(propSplit[1]));
-				}
-				catch (NumberFormatException nfe)
-				{
-					if (!prop.isEmpty())
-					{
-						_log.warn(StringUtil.concat("[CustomMinionsRespawnTime]: invalid config property -> CustomMinionsRespawnTime \"", propSplit[0], "\"", propSplit[1]));
+				} catch (NumberFormatException nfe) {
+					if (!prop.isEmpty()) {
+						_log.warn(StringUtil.concat(
+								"[CustomMinionsRespawnTime]: invalid config property -> CustomMinionsRespawnTime \"",
+								propSplit[0], "\"", propSplit[1]));
 					}
 				}
 			}
-			
+
 			RAID_DISABLE_CURSE = NPC.getBoolean("DisableRaidCurse", false);
 			RAID_CHAOS_TIME = NPC.getInt("RaidChaosTime", 10);
 			GRAND_CHAOS_TIME = NPC.getInt("GrandChaosTime", 10);
@@ -2194,7 +2172,7 @@ public final class Config
 			INVENTORY_MAXIMUM_PET = NPC.getInt("MaximumSlotsForPet", 12);
 			PET_HP_REGEN_MULTIPLIER = NPC.getDouble("PetHpRegenMultiplier", 100) / 100;
 			PET_MP_REGEN_MULTIPLIER = NPC.getDouble("PetMpRegenMultiplier", 100) / 100;
-			
+
 			// Load Rates L2Properties file (if exists)
 			final PropertiesParser RatesSettings = new PropertiesParser(RATES_CONFIG_FILE);
 
@@ -2222,7 +2200,7 @@ public final class Config
 			HELLBOUND_ALWAYS_MAX_TRUST = RatesSettings.getBoolean("HellboundAlwaysMaxTrust", false);
 			RATE_HB_TRUST_INCREASE = RatesSettings.getFloat("RateHellboundTrustIncrease", 1);
 			RATE_HB_TRUST_DECREASE = RatesSettings.getFloat("RateHellboundTrustDecrease", 1);
-			
+
 			RATE_VITALITY_LEVEL_1 = RatesSettings.getFloat("RateVitalityLevel1", 1.5f);
 			RATE_VITALITY_LEVEL_2 = RatesSettings.getFloat("RateVitalityLevel2", 2);
 			RATE_VITALITY_LEVEL_3 = RatesSettings.getFloat("RateVitalityLevel3", 2.5f);
@@ -2233,8 +2211,7 @@ public final class Config
 			RATE_VITALITY_GAIN = RatesSettings.getFloat("RateVitalityGain", 1);
 			RATE_RECOVERY_ON_RECONNECT = RatesSettings.getFloat("RateRecoveryOnReconnect", 4);
 			RATE_KARMA_LOST = RatesSettings.getFloat("RateKarmaLost", -1);
-			if (RATE_KARMA_LOST == -1)
-			{
+			if (RATE_KARMA_LOST == -1) {
 				RATE_KARMA_LOST = RATE_XP;
 			}
 			RATE_KARMA_EXP_LOST = RatesSettings.getFloat("RateKarmaExpLost", 1);
@@ -2257,42 +2234,34 @@ public final class Config
 			KARMA_RATE_DROP_ITEM = RatesSettings.getInt("KarmaRateDropItem", 50);
 			KARMA_RATE_DROP_EQUIP = RatesSettings.getInt("KarmaRateDropEquip", 40);
 			KARMA_RATE_DROP_EQUIP_WEAPON = RatesSettings.getInt("KarmaRateDropEquipWeapon", 10);
-			
+
 			String[] rateDropItemsById = RatesSettings.getString("RateDropItemsById", "").split(";");
 			RATE_DROP_ITEMS_ID = new HashMap<>(rateDropItemsById.length);
-			if (!rateDropItemsById[0].isEmpty())
-			{
-				for (String item : rateDropItemsById)
-				{
+			if (!rateDropItemsById[0].isEmpty()) {
+				for (String item : rateDropItemsById) {
 					String[] itemSplit = item.split(",");
-					if (itemSplit.length != 2)
-					{
-						_log.warn(StringUtil.concat("Config.load(): invalid config property -> RateDropItemsById \"", item, "\""));
-					}
-					else
-					{
-						try
-						{
+					if (itemSplit.length != 2) {
+						_log.warn(StringUtil.concat("Config.load(): invalid config property -> RateDropItemsById \"",
+								item, "\""));
+					} else {
+						try {
 							RATE_DROP_ITEMS_ID.put(Integer.valueOf(itemSplit[0]), Float.valueOf(itemSplit[1]));
-						}
-						catch (NumberFormatException nfe)
-						{
-							if (!item.isEmpty())
-							{
-								_log.warn(StringUtil.concat("Config.load(): invalid config property -> RateDropItemsById \"", item, "\""));
+						} catch (NumberFormatException nfe) {
+							if (!item.isEmpty()) {
+								_log.warn(StringUtil.concat(
+										"Config.load(): invalid config property -> RateDropItemsById \"", item, "\""));
 							}
 						}
 					}
 				}
 			}
-			if (!RATE_DROP_ITEMS_ID.containsKey(Inventory.ADENA_ID))
-			{
+			if (!RATE_DROP_ITEMS_ID.containsKey(Inventory.ADENA_ID)) {
 				RATE_DROP_ITEMS_ID.put(Inventory.ADENA_ID, RATE_DROP_ITEMS); // for Adena rate if not defined
 			}
-			
+
 			// Load Champions L2Properties file (if exists)
 			final PropertiesParser champions = new PropertiesParser(CHAMPION_MOBS_CONFIG);
-			
+
 			L2JMOD_CHAMPION_ENABLE = champions.getBoolean("ChampionEnable", false);
 			L2JMOD_CHAMPION_ENABLE_AURA = champions.getBoolean("ChampionEnableAura", false);
 			L2JMOD_CHAMPION_PASSIVE = champions.getBoolean("ChampionPassive", false);
@@ -2314,7 +2283,7 @@ public final class Config
 			L2JMOD_CHAMPION_REWARD_QTY = champions.getInt("ChampionRewardItemQty", 1);
 			L2JMOD_CHAMPION_ENABLE_VITALITY = champions.getBoolean("ChampionEnableVitality", false);
 			L2JMOD_CHAMPION_ENABLE_IN_INSTANCES = champions.getBoolean("ChampionEnableInInstances", false);
-			
+
 			// Load L2JMod L2Properties file (if exists)
 			final PropertiesParser L2JModSettings = new PropertiesParser(L2JMOD_CONFIG_FILE);
 
@@ -2328,7 +2297,7 @@ public final class Config
 			L2JMOD_WEDDING_SAMESEX = L2JModSettings.getBoolean("WeddingAllowSameSex", false);
 			L2JMOD_WEDDING_FORMALWEAR = L2JModSettings.getBoolean("WeddingFormalWear", true);
 			L2JMOD_WEDDING_DIVORCE_COSTS = L2JModSettings.getInt("WeddingDivorceCosts", 20);
-			
+
 			L2JMOD_ENABLE_WAREHOUSESORTING_CLAN = L2JModSettings.getBoolean("EnableWarehouseSortingClan", false);
 			L2JMOD_ENABLE_WAREHOUSESORTING_PRIVATE = L2JModSettings.getBoolean("EnableWarehouseSortingPrivate", false);
 
@@ -2338,7 +2307,7 @@ public final class Config
 			BANKING_SYSTEM_ENABLED = L2JModSettings.getBoolean("BankingEnabled", false);
 			BANKING_SYSTEM_GOLDBARS = L2JModSettings.getInt("BankingGoldbarCount", 1);
 			BANKING_SYSTEM_ADENA = L2JModSettings.getInt("BankingAdenaCount", 500000000);
-			
+
 			OFFLINE_TRADE_ENABLE = L2JModSettings.getBoolean("OfflineTradeEnable", false);
 			OFFLINE_CRAFT_ENABLE = L2JModSettings.getBoolean("OfflineCraftEnable", false);
 			OFFLINE_MODE_IN_PEACE_ZONE = L2JModSettings.getBoolean("OfflineModeInPaceZone", false);
@@ -2349,15 +2318,15 @@ public final class Config
 			RESTORE_OFFLINERS = L2JModSettings.getBoolean("RestoreOffliners", false);
 			OFFLINE_MAX_DAYS = L2JModSettings.getInt("OfflineMaxDays", 10);
 			OFFLINE_DISCONNECT_FINISHED = L2JModSettings.getBoolean("OfflineDisconnectFinished", true);
-			
+
 			L2JMOD_ENABLE_MANA_POTIONS_SUPPORT = L2JModSettings.getBoolean("EnableManaPotionSupport", false);
-			
+
 			L2JMOD_DISPLAY_SERVER_TIME = L2JModSettings.getBoolean("DisplayServerTime", false);
-			
+
 			WELCOME_MESSAGE_ENABLED = L2JModSettings.getBoolean("ScreenWelcomeMessageEnable", false);
 			WELCOME_MESSAGE_TEXT = L2JModSettings.getString("ScreenWelcomeMessageText", "Welcome to L2J server!");
 			WELCOME_MESSAGE_TIME = L2JModSettings.getInt("ScreenWelcomeMessageTime", 10) * 1000;
-			
+
 			L2JMOD_ANTIFEED_ENABLE = L2JModSettings.getBoolean("AntiFeedEnable", false);
 			L2JMOD_ANTIFEED_DUALBOX = L2JModSettings.getBoolean("AntiFeedDualbox", true);
 			L2JMOD_ANTIFEED_DISCONNECTED_AS_DUALBOX = L2JModSettings.getBoolean("AntiFeedDisconnectedAsDualbox", true);
@@ -2366,202 +2335,173 @@ public final class Config
 			ANNOUNCE_PK_PVP_NORMAL_MESSAGE = L2JModSettings.getBoolean("AnnouncePkPvPNormalMessage", true);
 			ANNOUNCE_PK_MSG = L2JModSettings.getString("AnnouncePkMsg", "$killer has slaughtered $target");
 			ANNOUNCE_PVP_MSG = L2JModSettings.getString("AnnouncePvpMsg", "$killer has defeated $target");
-			
+
 			L2JMOD_CHAT_ADMIN = L2JModSettings.getBoolean("ChatAdmin", false);
-			
+
 			L2JMOD_MULTILANG_DEFAULT = L2JModSettings.getString("MultiLangDefault", "en");
 			L2JMOD_MULTILANG_ENABLE = L2JModSettings.getBoolean("MultiLangEnable", false);
 			String[] allowed = L2JModSettings.getString("MultiLangAllowed", L2JMOD_MULTILANG_DEFAULT).split(";");
 			L2JMOD_MULTILANG_ALLOWED = new ArrayList<>(allowed.length);
-			for (String lang : allowed)
-			{
+			for (String lang : allowed) {
 				L2JMOD_MULTILANG_ALLOWED.add(lang);
 			}
-			
-			if (!L2JMOD_MULTILANG_ALLOWED.contains(L2JMOD_MULTILANG_DEFAULT))
-			{
-				_log.warn("MultiLang[Config.load()]: default language: " + L2JMOD_MULTILANG_DEFAULT + " is not in allowed list !");
+
+			if (!L2JMOD_MULTILANG_ALLOWED.contains(L2JMOD_MULTILANG_DEFAULT)) {
+				_log.warn("MultiLang[Config.load()]: default language: " + L2JMOD_MULTILANG_DEFAULT
+						+ " is not in allowed list !");
 			}
-			
+
 			L2JMOD_HELLBOUND_STATUS = L2JModSettings.getBoolean("HellboundStatus", false);
 			L2JMOD_MULTILANG_VOICED_ALLOW = L2JModSettings.getBoolean("MultiLangVoiceCommand", true);
 			L2JMOD_MULTILANG_SM_ENABLE = L2JModSettings.getBoolean("MultiLangSystemMessageEnable", false);
 			allowed = L2JModSettings.getString("MultiLangSystemMessageAllowed", "").split(";");
 			L2JMOD_MULTILANG_SM_ALLOWED = new ArrayList<>(allowed.length);
-			for (String lang : allowed)
-			{
-				if (!lang.isEmpty())
-				{
+			for (String lang : allowed) {
+				if (!lang.isEmpty()) {
 					L2JMOD_MULTILANG_SM_ALLOWED.add(lang);
 				}
 			}
 			L2JMOD_MULTILANG_NS_ENABLE = L2JModSettings.getBoolean("MultiLangNpcStringEnable", false);
 			allowed = L2JModSettings.getString("MultiLangNpcStringAllowed", "").split(";");
 			L2JMOD_MULTILANG_NS_ALLOWED = new ArrayList<>(allowed.length);
-			for (String lang : allowed)
-			{
-				if (!lang.isEmpty())
-				{
+			for (String lang : allowed) {
+				if (!lang.isEmpty()) {
 					L2JMOD_MULTILANG_NS_ALLOWED.add(lang);
 				}
 			}
-			
+
 			L2WALKER_PROTECTION = L2JModSettings.getBoolean("L2WalkerProtection", false);
 			L2JMOD_DEBUG_VOICE_COMMAND = L2JModSettings.getBoolean("DebugVoiceCommand", false);
-			
-			L2JMOD_DUALBOX_CHECK_MAX_OLYMPIAD_PARTICIPANTS_PER_IP = L2JModSettings.getInt("DualboxCheckMaxOlympiadParticipantsPerIP", 0);
-			L2JMOD_DUALBOX_CHECK_MAX_L2EVENT_PARTICIPANTS_PER_IP = L2JModSettings.getInt("DualboxCheckMaxL2EventParticipantsPerIP", 0);
-			String[] dualboxCheckWhiteList = L2JModSettings.getString("DualboxCheckWhitelist", "127.0.0.1,0").split(";");
+
+			L2JMOD_DUALBOX_CHECK_MAX_OLYMPIAD_PARTICIPANTS_PER_IP = L2JModSettings
+					.getInt("DualboxCheckMaxOlympiadParticipantsPerIP", 0);
+			L2JMOD_DUALBOX_CHECK_MAX_L2EVENT_PARTICIPANTS_PER_IP = L2JModSettings
+					.getInt("DualboxCheckMaxL2EventParticipantsPerIP", 0);
+			String[] dualboxCheckWhiteList = L2JModSettings.getString("DualboxCheckWhitelist", "127.0.0.1,0")
+					.split(";");
 			L2JMOD_DUALBOX_CHECK_WHITELIST = new HashMap<>(dualboxCheckWhiteList.length);
-			for (String entry : dualboxCheckWhiteList)
-			{
+			for (String entry : dualboxCheckWhiteList) {
 				String[] entrySplit = entry.split(",");
-				if (entrySplit.length != 2)
-				{
-					_log.warn(StringUtil.concat("DualboxCheck[Config.load()]: invalid config property -> DualboxCheckWhitelist \"", entry, "\""));
-				}
-				else
-				{
-					try
-					{
+				if (entrySplit.length != 2) {
+					_log.warn(StringUtil.concat(
+							"DualboxCheck[Config.load()]: invalid config property -> DualboxCheckWhitelist \"", entry,
+							"\""));
+				} else {
+					try {
 						int num = Integer.parseInt(entrySplit[1]);
 						num = num == 0 ? -1 : num;
 						L2JMOD_DUALBOX_CHECK_WHITELIST.put(InetAddress.getByName(entrySplit[0]).hashCode(), num);
-					}
-					catch (UnknownHostException e)
-					{
-						_log.warn(StringUtil.concat("DualboxCheck[Config.load()]: invalid address -> DualboxCheckWhitelist \"", entrySplit[0], "\""));
-					}
-					catch (NumberFormatException e)
-					{
-						_log.warn(StringUtil.concat("DualboxCheck[Config.load()]: invalid number -> DualboxCheckWhitelist \"", entrySplit[1], "\""));
+					} catch (UnknownHostException e) {
+						_log.warn(StringUtil.concat(
+								"DualboxCheck[Config.load()]: invalid address -> DualboxCheckWhitelist \"",
+								entrySplit[0], "\""));
+					} catch (NumberFormatException e) {
+						_log.warn(StringUtil.concat(
+								"DualboxCheck[Config.load()]: invalid number -> DualboxCheckWhitelist \"",
+								entrySplit[1], "\""));
 					}
 				}
 			}
 			L2JMOD_ALLOW_CHANGE_PASSWORD = L2JModSettings.getBoolean("AllowChangePassword", false);
-			
+
 			// -----------------------------------------------------------------------------------------------------------
 			DISABLE_RAPIER_CLASSES_STRING = L2JModSettings.getString("DisableRapierForClasses", "");
 			DISABLE_RAPIER_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_RAPIER_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_RAPIER_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_RAPIER_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
 			// -----------------------------------------------------------------------------------------------------------
 			DISABLE_ANCIENTSWORD_CLASSES_STRING = L2JModSettings.getString("DisableAncientswordForClasses", "");
 			DISABLE_ANCIENTSWORD_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_ANCIENTSWORD_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_ANCIENTSWORD_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_ANCIENTSWORD_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
 			// -----------------------------------------------------------------------------------------------------------
 			DISABLE_CROSSBOW_CLASSES_STRING = L2JModSettings.getString("DisableCrossbowForClasses", "");
 			DISABLE_CROSSBOW_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_CROSSBOW_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_CROSSBOW_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_CROSSBOW_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
 			// -----------------------------------------------------------------------------------------------------------
 			DISABLE_BLUNT_CLASSES_STRING = L2JModSettings.getString("DisableBluntForClasses", "");
 			DISABLE_BLUNT_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_BLUNT_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_BLUNT_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_BLUNT_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
 			// -----------------------------------------------------------------------------------------------------------
 			DISABLE_DUALDAGGER_CLASSES_STRING = L2JModSettings.getString("DisableDualDaggerForClasses", "");
 			DISABLE_DUALDAGGER_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_DUALDAGGER_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_DUALDAGGER_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_DUALDAGGER_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
 			// -----------------------------------------------------------------------------------------------------------
 			DISABLE_BOW_CLASSES_STRING = L2JModSettings.getString("DisableBowForClasses", "");
 			DISABLE_BOW_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_BOW_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_BOW_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_BOW_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
-			
+
 			DISABLE_DUAL_CLASSES_STRING = L2JModSettings.getString("DisableDualForClasses", "");
 			DISABLE_DUAL_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_DUAL_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_DUAL_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_DUAL_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
-			
+
 			DISABLE_DAGGER_CLASSES_STRING = L2JModSettings.getString("DisableDaggerForClasses", "");
 			DISABLE_DAGGER_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_DAGGER_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_DAGGER_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_DAGGER_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
 			// -----------------------------------------------------------------------------------------------------------
 			DISABLE_ROBE_CLASSES_STRING = L2JModSettings.getString("DisableRobeForClasses", "");
 			DISABLE_ROBE_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_ROBE_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_ROBE_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_ROBE_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
-			
+
 			DISABLE_LIGHT_CLASSES_STRING = L2JModSettings.getString("DisableLightForClasses", "");
 			DISABLE_LIGHT_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_LIGHT_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_LIGHT_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_LIGHT_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
-			
+
 			DISABLE_HEAVY_CLASSES_STRING = L2JModSettings.getString("DisableHeavyForClasses", "");
 			DISABLE_HEAVY_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_HEAVY_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_HEAVY_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_HEAVY_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
-			
+
 			DISABLE_SHIELD_CLASSES_STRING = L2JModSettings.getString("DisableShieldForClasses", "");
 			DISABLE_SHIELD_CLASSES = new ArrayList<>();
-			for (String class_id : DISABLE_SHIELD_CLASSES_STRING.split(";"))
-			{
-				if (!class_id.equals(""))
-				{
+			for (String class_id : DISABLE_SHIELD_CLASSES_STRING.split(";")) {
+				if (!class_id.equals("")) {
 					DISABLE_SHIELD_CLASSES.add(Integer.parseInt(class_id));
 				}
 			}
 			// -----------------------------------------------------------------------------------------------------------
-			
+
 			ENABLE_LEVEL_CHATS = L2JModSettings.getBoolean("EnableLevelChats", false);
 			LEVEL_ALL_CHAT = L2JModSettings.getInt("LevelAllChat", 0);
 			LEVEL_PM_CHAT = L2JModSettings.getInt("LevelPmChat", 0);
@@ -2576,39 +2516,39 @@ public final class Config
 
 			// Load PvP L2Properties file (if exists)
 			final PropertiesParser PVPSettings = new PropertiesParser(PVP_CONFIG_FILE);
-			
+
 			KARMA_DROP_GM = PVPSettings.getBoolean("CanGMDropEquipment", false);
 			KARMA_AWARD_PK_KILL = PVPSettings.getBoolean("AwardPKKillPVPPoint", false);
 			KARMA_PK_LIMIT = PVPSettings.getInt("MinimumPKRequiredToDrop", 5);
-			KARMA_NONDROPPABLE_PET_ITEMS = PVPSettings.getString("ListOfPetItems", "2375,3500,3501,3502,4422,4423,4424,4425,6648,6649,6650,9882");
-			KARMA_NONDROPPABLE_ITEMS = PVPSettings.getString("ListOfNonDroppableItems", "57,1147,425,1146,461,10,2368,7,6,2370,2369,6842,6611,6612,6613,6614,6615,6616,6617,6618,6619,6620,6621,7694,8181,5575,7694,9388,9389,9390");
-			
+			KARMA_NONDROPPABLE_PET_ITEMS = PVPSettings.getString("ListOfPetItems",
+					"2375,3500,3501,3502,4422,4423,4424,4425,6648,6649,6650,9882");
+			KARMA_NONDROPPABLE_ITEMS = PVPSettings.getString("ListOfNonDroppableItems",
+					"57,1147,425,1146,461,10,2368,7,6,2370,2369,6842,6611,6612,6613,6614,6615,6616,6617,6618,6619,6620,6621,7694,8181,5575,7694,9388,9389,9390");
+
 			String[] karma = KARMA_NONDROPPABLE_PET_ITEMS.split(",");
 			KARMA_LIST_NONDROPPABLE_PET_ITEMS = new int[karma.length];
-			
-			for (int i = 0; i < karma.length; i++)
-			{
+
+			for (int i = 0; i < karma.length; i++) {
 				KARMA_LIST_NONDROPPABLE_PET_ITEMS[i] = Integer.parseInt(karma[i]);
 			}
-			
+
 			karma = KARMA_NONDROPPABLE_ITEMS.split(",");
 			KARMA_LIST_NONDROPPABLE_ITEMS = new int[karma.length];
-			
-			for (int i = 0; i < karma.length; i++)
-			{
+
+			for (int i = 0; i < karma.length; i++) {
 				KARMA_LIST_NONDROPPABLE_ITEMS[i] = Integer.parseInt(karma[i]);
 			}
-			
+
 			// sorting so binarySearch can be used later
 			Arrays.sort(KARMA_LIST_NONDROPPABLE_PET_ITEMS);
 			Arrays.sort(KARMA_LIST_NONDROPPABLE_ITEMS);
-			
+
 			PVP_NORMAL_TIME = PVPSettings.getInt("PvPVsNormalTime", 120000);
 			PVP_PVP_TIME = PVPSettings.getInt("PvPVsPvPTime", 60000);
-			
+
 			// Load Olympiad L2Properties file (if exists)
 			final PropertiesParser Olympiad = new PropertiesParser(OLYMPIAD_CONFIG_FILE);
-			
+
 			ALT_OLY_START_TIME = Olympiad.getInt("AltOlyStartTime", 18);
 			ALT_OLY_MIN = Olympiad.getInt("AltOlyMin", 0);
 			ALT_OLY_MAX_BUFFS = Olympiad.getInt("AltOlyMaxBuffs", 5);
@@ -2645,35 +2585,34 @@ public final class Config
 			ALT_OLY_SHOW_MONTHLY_WINNERS = Olympiad.getBoolean("AltOlyShowMonthlyWinners", true);
 			ALT_OLY_ANNOUNCE_GAMES = Olympiad.getBoolean("AltOlyAnnounceGames", true);
 			ALT_OLY_BLOCK_CERTIFICATION_IN_OLY = Olympiad.getBoolean("BlockCertification", false);
-			String[] olyRestrictedItems = Olympiad.getString("AltOlyRestrictedItems", "6611,6612,6613,6614,6615,6616,6617,6618,6619,6620,6621,9388,9389,9390,17049,17050,17051,17052,17053,17054,17055,17056,17057,17058,17059,17060,17061,20759,20775,20776,20777,20778,14774").split(",");
+			String[] olyRestrictedItems = Olympiad.getString("AltOlyRestrictedItems",
+					"6611,6612,6613,6614,6615,6616,6617,6618,6619,6620,6621,9388,9389,9390,17049,17050,17051,17052,17053,17054,17055,17056,17057,17058,17059,17060,17061,20759,20775,20776,20777,20778,14774")
+					.split(",");
 			LIST_OLY_RESTRICTED_ITEMS = new ArrayList<>(olyRestrictedItems.length);
-			for (String id : olyRestrictedItems)
-			{
+			for (String id : olyRestrictedItems) {
 				LIST_OLY_RESTRICTED_ITEMS.add(Integer.parseInt(id));
 			}
 			ALT_OLY_ENCHANT_LIMIT = Olympiad.getInt("AltOlyEnchantLimit", -1);
 			ALT_OLY_WAIT_TIME = Olympiad.getInt("AltOlyWaitTime", 120);
-			
+
 			// More olympiad settings
 			ENABLE_OLY_ANTIFEED = Olympiad.getBoolean("EnableOlyAntifeed", false);
 			propertySplit = Olympiad.getString("AltOlyEndDate", "1").split(",");
 			ALT_OLY_END_DATE = new int[propertySplit.length];
-			for (int i = 0; i < propertySplit.length; i++)
-			{
+			for (int i = 0; i < propertySplit.length; i++) {
 				ALT_OLY_END_DATE[i] = Integer.parseInt(propertySplit[i]);
 			}
 			OLYMPIAD_PERIOD = Olympiad.getString("AltOlyPeriod", "MONTH");
 			ALT_OLY_PERIOD_MULTIPLIER = Olympiad.getInt("AltOlyPeriodMultiplier", 1);
 			ENABLE_OLYMPIAD = Olympiad.getBoolean("EnableOlympiad", true);
 			String[] times = Olympiad.getString("AltOlyEndHour", "12:00:00").split(":");
-			for (int i = 0; i < 3; i++)
-			{
+			for (int i = 0; i < 3; i++) {
 				ALT_OLY_END_HOUR[i] = Integer.parseInt(times[i]);
 			}
-			
+
 			// Load Debug L2Properties file (if exists)
 			final PropertiesParser Debug = new PropertiesParser(DEBUG_CONFIG_FILE);
-			
+
 			DEBUG = Debug.getBoolean("Debug", false);
 			DEBUG_PACKETS_COUNT = Debug.getBoolean("DebugPacketsCount", false);
 			DEBUG_PACKETS_NAMES = Debug.getBoolean("DebugPacketsName", false);
@@ -2694,20 +2633,18 @@ public final class Config
 			ALT_DEV_NO_SPAWNS = Debug.getBoolean("AltDevNoSpawns", false);
 			ALT_DEV_SHOW_QUESTS_LOAD_IN_LOGS = Debug.getBoolean("AltDevShowQuestsLoadInLogs", false);
 			ALT_DEV_SHOW_SCRIPTS_LOAD_IN_LOGS = Debug.getBoolean("AltDevShowScriptsLoadInLogs", false);
-			
+
 			// Load General L2Properties file (if exists)
 			final PropertiesParser geoData = new PropertiesParser(GEODATA_CONFIG_FILE);
-			
-			try
-			{
-				PATHNODE_DIR = new File(geoData.getString("PathnodeDirectory", "data/pathnode").replaceAll("\\\\", "/")).getCanonicalFile();
-			}
-			catch (IOException e)
-			{
+
+			try {
+				PATHNODE_DIR = new File(geoData.getString("PathnodeDirectory", "data/pathnode").replaceAll("\\\\", "/"))
+						.getCanonicalFile();
+			} catch (IOException e) {
 				_log.warn("Error setting pathnode directory!", e);
 				PATHNODE_DIR = new File("data/pathnode");
 			}
-			
+
 			PATHFINDING = geoData.getInt("PathFinding", 0);
 			PATHFIND_BUFFERS = geoData.getString("PathFindBuffers", "100x6;128x6;192x6;256x4;320x4;384x4;500x2");
 			LOW_WEIGHT = geoData.getFloat("LowWeight", 0.5f);
@@ -2723,49 +2660,37 @@ public final class Config
 			GEODATA_PATH = Paths.get(geoData.getString("geodataPath", "./data/geodata"));
 			TRY_LOAD_UNSPECIFIED_REGIONS = geoData.getBoolean("tryLoadUnspecifiedRegions", true);
 			GEODATA_REGIONS = new HashMap<>();
-			for (int regionX = L2World.TILE_X_MIN; regionX <= L2World.TILE_X_MAX; regionX++)
-			{
-				for (int regionY = L2World.TILE_Y_MIN; regionY <= L2World.TILE_Y_MAX; regionY++)
-				{
+			for (int regionX = L2World.TILE_X_MIN; regionX <= L2World.TILE_X_MAX; regionX++) {
+				for (int regionY = L2World.TILE_Y_MIN; regionY <= L2World.TILE_Y_MAX; regionY++) {
 					String key = regionX + "_" + regionY;
-					if (geoData.containskey(regionX + "_" + regionY))
-					{
+					if (geoData.containskey(regionX + "_" + regionY)) {
 						GEODATA_REGIONS.put(key, geoData.getBoolean(key, false));
 					}
 				}
 			}
-			
+
 			final File hexIdFile = new File(HEXID_FILE);
-			if (hexIdFile.exists())
-			{
+			if (hexIdFile.exists()) {
 				final PropertiesParser hexId = new PropertiesParser(hexIdFile);
-				
-				if (hexId.containskey("ServerID") && hexId.containskey("HexID"))
-				{
+
+				if (hexId.containskey("ServerID") && hexId.containskey("HexID")) {
 					SERVER_ID = hexId.getInt("ServerID", 1);
-					try
-					{
+					try {
 						HEX_ID = new BigInteger(hexId.getString("HexID", null), 16).toByteArray();
-					}
-					catch (Exception e)
-					{
+					} catch (Exception e) {
 						_log.warn("Could not load HexID file (" + HEXID_FILE + "). Hopefully login will give us one.");
 					}
-				}
-				else
-				{
+				} else {
 					_log.warn("Could not load HexID file (" + HEXID_FILE + "). Hopefully login will give us one.");
 				}
-			}
-			else
-			{
+			} else {
 				_log.warn("Could not load HexID file (" + HEXID_FILE + "). Hopefully login will give us one.");
 			}
-			
+
 			// Knownlist settings
 			// Load KNOWNLIST_CONFIG_FILE L2Properties file (if exists)
 			final PropertiesParser knownlist = new PropertiesParser(KNOWNLIST_CONFIG_FILE);
-			
+
 			MOVE_BASED_KNOWNLIST = knownlist.getBoolean("MoveBasedKnownlist", false);
 			KNOWNLIST_UPDATE_INTERVAL = knownlist.getLong("KnownListUpdateInterval", 1250);
 			GRIDS_ALWAYS_ON = knownlist.getBoolean("GridsAlwaysOn", false);
@@ -2773,172 +2698,163 @@ public final class Config
 			GRID_NEIGHBOR_TURNOFF_TIME = knownlist.getInt("GridNeighborTurnOffTime", 90);
 			KNOWNBASE_DISTANCE_WATCH = knownlist.getInt("KnownBaseWatchDistance", 2800);
 			KNOWNBASE_DISTANCE_FORGET = KNOWNBASE_DISTANCE_WATCH + 500;
-			
+
 			// Bosses
 			// Load ANTHARAS_CONFIG L2Properties file (if exists)
 			final PropertiesParser antharas_load = new PropertiesParser(ANTHARAS_CONFIG);
-			
+
 			ANTHARAS_MAX_PLAYERS = antharas_load.getInt("AntharasMaxPlayers", 200);
 			ANTHARAS_MAX_MINIONS_COUNT = antharas_load.getInt("AntharasMaxMinionsCount", 100);
 			ANTHARAS_WAIT_TIME = antharas_load.getInt("AntharasWaitTime", 30);
 			ANTHARAS_SPAWN_INTERVAL = antharas_load.getInt("IntervalOfAntharasSpawn", 192);
 			ANTHARAS_SPAWN_RANDOM = antharas_load.getInt("RandomOfAntharasSpawn", 12);
-			
+
 			// Load VALAKAS_CONFIG L2Properties file (if exists)
 			final PropertiesParser valakas_load = new PropertiesParser(VALAKAS_CONFIG);
-			
+
 			VALAKAS_MAX_PLAYERS = valakas_load.getInt("ValakasMaxPlayers", 200);
 			VALAKAS_WAIT_TIME = valakas_load.getInt("ValakasWaitTime", 30);
 			VALAKAS_SPAWN_INTERVAL = valakas_load.getInt("IntervalOfValakasSpawn", 264);
 			VALAKAS_SPAWN_RANDOM = valakas_load.getInt("RandomOfValakasSpawn", 12);
-			
+
 			// Load BAIUM_CONFIG L2Properties file (if exists)
 			final PropertiesParser baium_load = new PropertiesParser(BAIUM_CONFIG);
-			
+
 			BAIUM_SPAWN_INTERVAL = baium_load.getInt("IntervalOfBaiumSpawn", 120);
 			BAIUM_SPAWN_RANDOM = baium_load.getInt("RandomOfBaiumSpawn", 10);
-			
+
 			// Load CORE_CONFIG L2Properties file (if exists)
 			final PropertiesParser core_load = new PropertiesParser(CORE_CONFIG);
-			
+
 			CORE_SPAWN_INTERVAL = core_load.getInt("IntervalOfCoreSpawn", 60);
 			CORE_SPAWN_RANDOM = core_load.getInt("RandomOfCoreSpawn", 24);
-			
+
 			// Load FREYA_EASY_CONFIG L2Properties file (if exists)
 			final PropertiesParser freyaeasy_load = new PropertiesParser(FREYA_EASY_CONFIG);
-			
+
 			MIN_PLAYER_LEVEL_TO_EASY = freyaeasy_load.getInt("MinLevel", 82);
 			MIN_PLAYERS_TO_EASY = freyaeasy_load.getInt("MinPlayers", 10);
 			MAX_PLAYERS_TO_EASY = freyaeasy_load.getInt("MaxPlayers", 27);
-			
+
 			// Load FREYA_HARDCORE_CONFIG L2Properties file (if exists)
 			final PropertiesParser freyahardcore_load = new PropertiesParser(FREYA_HARDCORE_CONFIG);
-			
+
 			MIN_PLAYER_LEVEL_TO_HARD = freyahardcore_load.getInt("MinLevel", 82);
 			MIN_PLAYERS_TO_HARD = freyahardcore_load.getInt("MinPlayers", 36);
 			MAX_PLAYERS_TO_HARD = freyahardcore_load.getInt("MaxPlayers", 45);
-			
+
 			// Load ORFEN_CONFIG L2Properties file (if exists)
 			final PropertiesParser orfen_load = new PropertiesParser(ORFEN_CONFIG);
-			
+
 			ORFEN_SPAWN_INTERVAL = orfen_load.getInt("IntervalOfOrfenSpawn", 48);
 			ORFEN_SPAWN_RANDOM = orfen_load.getInt("RandomOfOrfenSpawn", 20);
-			
+
 			// Load QUEEN_ANT_CONFIG L2Properties file (if exists)
 			final PropertiesParser queen_load = new PropertiesParser(QUEEN_ANT_CONFIG);
-			
+
 			QUEEN_ANT_SPAWN_INTERVAL = queen_load.getInt("IntervalOfQueenAntSpawn", 36);
 			QUEEN_ANT_SPAWN_RANDOM = queen_load.getInt("RandomOfQueenAntSpawn", 17);
 			QUEEN_ANT_CHAR_ENTER_LEVEL_RESTRICTION = queen_load.getInt("QueenAntCharEnterLevelRestriction", 0);
-			
+
 			// Load BELETH_CONFIG L2Properties file (if exists)
 			final PropertiesParser beleth_load = new PropertiesParser(BELETH_CONFIG);
-			
+
 			BELETH_SPAWN_INTERVAL = beleth_load.getInt("IntervalOfBelethSpawn", 192);
 			BELETH_SPAWN_RANDOM = beleth_load.getInt("RandomOfBelethSpawn", 148);
 			BELETH_MIN_PLAYERS = beleth_load.getInt("BelethMinPlayers", 36);
-			
+
 			// Load FRINTEZZA_CONFIG L2Properties file (if exists)
 			final PropertiesParser frintezza_load = new PropertiesParser(FRINTEZZA_CONFIG);
-			
+
 			MIN_PLAYER_TO_FE = frintezza_load.getInt("MinPlayers", 36);
 			MAX_PLAYER_TO_FE = frintezza_load.getInt("MaxPlayers", 45);
 			MIN_LEVEL_TO_FE = frintezza_load.getInt("MinLevel", 80);
-			
+
 			// Load TIAT_CONFIG L2Properties file (if exists)
 			final PropertiesParser tiat_load = new PropertiesParser(TIAT_CONFIG);
-			
+
 			MIN_PLAYER_TO_TIAT = tiat_load.getInt("MinPlayers", 36);
 			MAX_PLAYER_TO_TIAT = tiat_load.getInt("MaxPlayers", 45);
 			MIN_LEVEL_TO_TIAT = tiat_load.getInt("MinLevel", 75);
-			
+
 			// Load SAILREN_CONFIG L2Properties file (if exists)
 			final PropertiesParser sailren_load = new PropertiesParser(SAILREN_CONFIG);
-			
+
 			INTERVAL_OF_SAILREN_SPAWN = sailren_load.getInt("IntervalOfSailrenSpawn", 24);
 			RANDOM_OF_SAILREN_SPAWN = sailren_load.getInt("RandomOfSailrenSpawn", 12);
-			
+
 			// Load VAN_HALTER_CONFIG L2Properties file (if exists)
 			final PropertiesParser vanhalter_load = new PropertiesParser(VAN_HALTER_CONFIG);
-			
+
 			// High Priestess van Halter
 			HPH_FIXINTERVALOFHALTER = vanhalter_load.getInt("FixIntervalOfHalter", 172800);
-			if ((HPH_FIXINTERVALOFHALTER < 300) || (HPH_FIXINTERVALOFHALTER > 864000))
-			{
+			if ((HPH_FIXINTERVALOFHALTER < 300) || (HPH_FIXINTERVALOFHALTER > 864000)) {
 				HPH_FIXINTERVALOFHALTER = 172800;
 			}
 			HPH_FIXINTERVALOFHALTER *= 6000;
 			HPH_RANDOMINTERVALOFHALTER = vanhalter_load.getInt("RandomIntervalOfHalter", 86400);
-			if ((HPH_RANDOMINTERVALOFHALTER < 300) || (HPH_RANDOMINTERVALOFHALTER > 864000))
-			{
+			if ((HPH_RANDOMINTERVALOFHALTER < 300) || (HPH_RANDOMINTERVALOFHALTER > 864000)) {
 				HPH_RANDOMINTERVALOFHALTER = 86400;
 			}
 			HPH_RANDOMINTERVALOFHALTER *= 6000;
 			HPH_APPTIMEOFHALTER = vanhalter_load.getInt("AppTimeOfHalter", 20);
-			if ((HPH_APPTIMEOFHALTER < 5) || (HPH_APPTIMEOFHALTER > 60))
-			{
+			if ((HPH_APPTIMEOFHALTER < 5) || (HPH_APPTIMEOFHALTER > 60)) {
 				HPH_APPTIMEOFHALTER = 20;
 			}
 			HPH_APPTIMEOFHALTER *= 6000;
 			HPH_ACTIVITYTIMEOFHALTER = vanhalter_load.getInt("ActivityTimeOfHalter", 21600);
-			if ((HPH_ACTIVITYTIMEOFHALTER < 7200) || (HPH_ACTIVITYTIMEOFHALTER > 86400))
-			{
+			if ((HPH_ACTIVITYTIMEOFHALTER < 7200) || (HPH_ACTIVITYTIMEOFHALTER > 86400)) {
 				HPH_ACTIVITYTIMEOFHALTER = 21600;
 			}
 			HPH_ACTIVITYTIMEOFHALTER *= 1000;
 			HPH_FIGHTTIMEOFHALTER = vanhalter_load.getInt("FightTimeOfHalter", 7200);
-			if ((HPH_FIGHTTIMEOFHALTER < 7200) || (HPH_FIGHTTIMEOFHALTER > 21600))
-			{
+			if ((HPH_FIGHTTIMEOFHALTER < 7200) || (HPH_FIGHTTIMEOFHALTER > 21600)) {
 				HPH_FIGHTTIMEOFHALTER = 7200;
 			}
 			HPH_FIGHTTIMEOFHALTER *= 6000;
 			HPH_CALLROYALGUARDHELPERCOUNT = vanhalter_load.getInt("CallRoyalGuardHelperCount", 6);
-			if ((HPH_CALLROYALGUARDHELPERCOUNT < 1) || (HPH_CALLROYALGUARDHELPERCOUNT > 6))
-			{
+			if ((HPH_CALLROYALGUARDHELPERCOUNT < 1) || (HPH_CALLROYALGUARDHELPERCOUNT > 6)) {
 				HPH_CALLROYALGUARDHELPERCOUNT = 6;
 			}
 			HPH_CALLROYALGUARDHELPERINTERVAL = vanhalter_load.getInt("CallRoyalGuardHelperInterval", 10);
-			if ((HPH_CALLROYALGUARDHELPERINTERVAL < 1) || (HPH_CALLROYALGUARDHELPERINTERVAL > 60))
-			{
+			if ((HPH_CALLROYALGUARDHELPERINTERVAL < 1) || (HPH_CALLROYALGUARDHELPERINTERVAL > 60)) {
 				HPH_CALLROYALGUARDHELPERINTERVAL = 10;
 			}
 			HPH_CALLROYALGUARDHELPERINTERVAL *= 6000;
 			HPH_INTERVALOFDOOROFALTER = vanhalter_load.getInt("IntervalOfDoorOfAlter", 5400);
-			if ((HPH_INTERVALOFDOOROFALTER < 60) || (HPH_INTERVALOFDOOROFALTER > 5400))
-			{
+			if ((HPH_INTERVALOFDOOROFALTER < 60) || (HPH_INTERVALOFDOOROFALTER > 5400)) {
 				HPH_INTERVALOFDOOROFALTER = 5400;
 			}
 			HPH_INTERVALOFDOOROFALTER *= 6000;
 			HPH_TIMEOFLOCKUPDOOROFALTAR = vanhalter_load.getInt("TimeOfLockUpDoorOfAltar", 180);
-			if ((HPH_TIMEOFLOCKUPDOOROFALTAR < 60) || (HPH_TIMEOFLOCKUPDOOROFALTAR > 600))
-			{
+			if ((HPH_TIMEOFLOCKUPDOOROFALTAR < 60) || (HPH_TIMEOFLOCKUPDOOROFALTAR > 600)) {
 				HPH_TIMEOFLOCKUPDOOROFALTAR = 180;
 			}
 			HPH_TIMEOFLOCKUPDOOROFALTAR *= 6000;
-			
+
 			// Load ZAKEN_CONFIG L2Properties file (if exists)
 			final PropertiesParser zaken_load = new PropertiesParser(ZAKEN_CONFIG);
-			
+
 			ZAKEN_MIN_LEVEL_DAYTIME_60 = zaken_load.getInt("ZakenMinLevelDaytime60", 55);
 			ZAKEN_MIN_MEMBERS_DAYTIME_60 = zaken_load.getInt("ZakenMinMembersDaytime60", 9);
 			ZAKEN_MAX_MEMBERS_DAYTIME_60 = zaken_load.getInt("ZakenMaxMembersDaytime60", 27);
 			ZAKEN_MIN_LEVEL_DAYTIME_83 = zaken_load.getInt("ZakenMinLevelDaytime83", 78);
 			ZAKEN_MIN_MEMBERS_DAYTIME_83 = zaken_load.getInt("ZakenMinMembersDaytime83", 9);
 			ZAKEN_MAX_MEMBERS_DAYTIME_83 = zaken_load.getInt("ZakenMaxMembersDaytime83", 27);
-			
+
 			ZAKEN_MINMEMBERS_NIGHTTIME = zaken_load.getInt("ZakenMinMembersNighttime", 72);
 			ZAKEN_MAXMEMBERS_NIGHTTIME = zaken_load.getInt("ZakenMaxMembersNighttime", 450);
-			
+
 			// Load DESTRUCTION_BOSSES_CONFIG L2Properties file (if exists)
 			final PropertiesParser destr_load = new PropertiesParser(DESTRUCTION_BOSSES_CONFIG);
-			
+
 			CHANGE_STATUS = destr_load.getInt("ChangeStatus", 30);
 			CHANCE_SPAWN = destr_load.getInt("ChanceSpawn", 50);
 			RESPAWN_TIME = destr_load.getInt("RespawnTime", 720);
-			
+
 			// Load DROPS_CONFIG L2Properties file (if exists)
 			final PropertiesParser dropsload = new PropertiesParser(DROPS_CONFIG);
-			
+
 			MULTIPLE_ITEM_DROP = dropsload.getBoolean("MultipleItemDrop", true);
 			PRECISE_DROP_CALCULATION = dropsload.getBoolean("PreciseDropCalculation", true);
 			DEEPBLUE_DROP_RULES = dropsload.getBoolean("UseDeepBlueDropRules", true);
@@ -2949,10 +2865,10 @@ public final class Config
 			LOOT_RAIDS_PRIVILEGE_INTERVAL = dropsload.getInt("RaidLootRightsInterval", 900) * 1000;
 			LOOT_RAIDS_PRIVILEGE_CC_SIZE = dropsload.getInt("RaidLootRightsCCSize", 45);
 			DROP_LASTATTACKERISMAXDAMAGER = dropsload.getBoolean("DropLastAttackerIsMaxDamager", false);
-			
+
 			// Load EKIMUS_CONFIG L2Properties file (if exists)
 			final PropertiesParser soi_load = new PropertiesParser(EKIMUS_CONFIG);
-			
+
 			SOI_EKIMUS_KILL_COUNT = soi_load.getInt("EkimusKillCount", 5);
 			EROSION_ATTACK_MIN_PLAYERS = soi_load.getInt("MinEroAttPlayers", 18);
 			EROSION_ATTACK_MAX_PLAYERS = soi_load.getInt("MaxEroAttPlayers", 27);
@@ -2962,17 +2878,17 @@ public final class Config
 			HEART_ATTACK_MAX_PLAYERS = soi_load.getInt("MaxHeaAttPlayers", 27);
 			HEART_DEFENCE_MIN_PLAYERS = soi_load.getInt("MinHeaDefPlayers", 18);
 			HEART_DEFENCE_MAX_PLAYERS = soi_load.getInt("MaxHeaDefPlayers", 27);
-			
+
 			// Gracia Seeds
 			final PropertiesParser GraciaSeedsSettings = new PropertiesParser(GRACIASEEDS_CONFIG_FILE);
-			
+
 			// Seed of Destruction
 			SOD_TIAT_KILL_COUNT = GraciaSeedsSettings.getInt("TiatKillCountForNextState", 10);
 			SOD_STAGE_2_LENGTH = GraciaSeedsSettings.getLong("Stage2Length", 720) * 60000;
-			
+
 			// Hunting bonus
 			final PropertiesParser HuntingBonusSettings = new PropertiesParser(HUNTING_BONUS_CONFIG);
-			
+
 			// Seed of Destruction
 			HUNTING_BONUS_ENGINE = HuntingBonusSettings.getBoolean("EnableHuntingBonus", true);
 			HUNTING_BONUS_MAX_POINTS = HuntingBonusSettings.getInt("HuntingBonusMaxPoints", 7200);
@@ -2981,81 +2897,73 @@ public final class Config
 			HUNTING_BONUS_POINTS_ON_REFRESH = HuntingBonusSettings.getInt("HuntingBonusRefreshPoints", 72);
 			HUNTING_BONUS_EFFECT_TIME = HuntingBonusSettings.getInt("HuntingBonusEffectTime", 180);
 			HUNTING_BONUS_EXTRA_POINTS = HuntingBonusSettings.getBoolean("HuntingBonusExtraPoints", false);
-			HUNTING_BONUS_EXTRA_POINTS_ALL_TIME = HuntingBonusSettings.getBoolean("HuntingBonusExtraPointsAllTime", false);
-			
+			HUNTING_BONUS_EXTRA_POINTS_ALL_TIME = HuntingBonusSettings.getBoolean("HuntingBonusExtraPointsAllTime",
+					false);
+
 			final File chat_filter = new File(CHAT_FILTER_FILE);
 			try (FileReader fr = new FileReader(chat_filter);
-				BufferedReader br = new BufferedReader(fr);
-				LineNumberReader lnr = new LineNumberReader(br))
-			{
+					BufferedReader br = new BufferedReader(fr);
+					LineNumberReader lnr = new LineNumberReader(br)) {
 				FILTER_LIST = new ArrayList<>();
-				
+
 				String line = null;
-				while ((line = lnr.readLine()) != null)
-				{
-					if (line.trim().isEmpty() || (line.charAt(0) == '#'))
-					{
+				while ((line = lnr.readLine()) != null) {
+					if (line.trim().isEmpty() || (line.charAt(0) == '#')) {
 						continue;
 					}
-					
+
 					FILTER_LIST.add(line.trim());
 				}
 				_log.info("Loaded " + FILTER_LIST.size() + " Filter Words.");
-			}
-			catch (Exception e)
-			{
+			} catch (Exception e) {
 				_log.warn("Error while loading chat filter words!", e);
 			}
-			
+
 			final PropertiesParser ClanHallSiege = new PropertiesParser(CH_SIEGE_FILE);
-			
+
 			CHS_MAX_ATTACKERS = ClanHallSiege.getInt("MaxAttackers", 500);
 			CHS_CLAN_MINLEVEL = ClanHallSiege.getInt("MinClanLevel", 4);
 			CHS_MAX_FLAGS_PER_CLAN = ClanHallSiege.getInt("MaxFlagsPerClan", 1);
 			CHS_ENABLE_FAME = ClanHallSiege.getBoolean("EnableFame", false);
 			CHS_FAME_AMOUNT = ClanHallSiege.getInt("FameAmount", 0);
 			CHS_FAME_FREQUENCY = ClanHallSiege.getInt("FameFrequency", 0);
-			
+
 			// ItemMall Settings
 			final PropertiesParser itemMallSettigns = new PropertiesParser(ITEM_MALL_CONFIG_FILE);
-			
+
 			GAME_POINT_ITEM_ID = itemMallSettigns.getInt("GamePointItemId", -1);
-			
+
 			// Elemental Configs
 			final PropertiesParser ElementalSettings = new PropertiesParser(ELEMENTAL_FILE);
-			
+
 			AUCTION_HOUSE_ONLY_PEACE_ZONE = ElementalSettings.getBoolean("AuctionHouseOnlyPeaceZone", true);
 			AUCTION_HOUSE_SALE_FEE = ElementalSettings.getDouble("AuctionHouseSaleFee", 0.5) / 100;
-		}
-		else if (Server.serverMode == Server.MODE_LOGINSERVER)
-		{
+		} else if (Server.serverMode == Server.MODE_LOGINSERVER) {
 			final PropertiesParser ServerSettings = new PropertiesParser(LOGIN_CONFIGURATION_FILE);
-			
+
 			ENABLE_UPNP = ServerSettings.getBoolean("EnableUPnP", true);
 			GAME_SERVER_LOGIN_HOST = ServerSettings.getString("LoginHostname", "127.0.0.1");
 			GAME_SERVER_LOGIN_PORT = ServerSettings.getInt("LoginPort", 9013);
-			
+
 			LOGINSERVER_HOSTNAME = ServerSettings.getString("LoginserverHostname", "*");
 			PORT_LOGIN = ServerSettings.getInt("LoginserverPort", 2106);
-			
-			try
-			{
-				DATAPACK_ROOT = new File(ServerSettings.getString("DatapackRoot", ".").replaceAll("\\\\", "/")).getCanonicalFile();
-			}
-			catch (IOException e)
-			{
+
+			try {
+				DATAPACK_ROOT = new File(ServerSettings.getString("DatapackRoot", ".").replaceAll("\\\\", "/"))
+						.getCanonicalFile();
+			} catch (IOException e) {
 				_log.warn("Error setting datapack root!", e);
 				DATAPACK_ROOT = new File(".");
 			}
-			
+
 			ACCEPT_NEW_GAMESERVER = ServerSettings.getBoolean("AcceptNewGameServer", true);
-			
+
 			LOGIN_TRY_BEFORE_BAN = ServerSettings.getInt("LoginTryBeforeBan", 5);
 			LOGIN_BLOCK_AFTER_BAN = ServerSettings.getInt("LoginBlockAfterBan", 900);
-			
+
 			LOGIN_SERVER_SCHEDULE_RESTART = ServerSettings.getBoolean("LoginRestartSchedule", false);
 			LOGIN_SERVER_SCHEDULE_RESTART_TIME = ServerSettings.getLong("LoginRestartTime", 24);
-			
+
 			DATABASE_DRIVER = ServerSettings.getString("Driver", "com.mysql.jdbc.Driver");
 			DATABASE_URL = ServerSettings.getString("URL", "jdbc:mysql://localhost/l2jls");
 			DATABASE_LOGIN = ServerSettings.getString("Login", "root");
@@ -3063,40 +2971,40 @@ public final class Config
 			DATABASE_MAX_CONNECTIONS = ServerSettings.getInt("MaximumDbConnections", 10);
 			DATABASE_MAX_IDLE_TIME = ServerSettings.getInt("MaximumDbIdleTime", 0);
 			CONNECTION_CLOSE_TIME = ServerSettings.getLong("ConnectionCloseTime", 60000);
-			
+
 			SHOW_LICENCE = ServerSettings.getBoolean("ShowLicence", true);
-			
+
 			AUTO_CREATE_ACCOUNTS = ServerSettings.getBoolean("AutoCreateAccounts", true);
 			ANAME_TEMPLATE = ServerSettings.getString("AccountTemplate", "[A-Za-z0-9]{4,14}");
 			APASSWD_TEMPLATE = ServerSettings.getString("PasswordTemplate", "[A-Za-z0-9]{4,16}");
-			
+
 			FLOOD_PROTECTION = ServerSettings.getBoolean("EnableFloodProtection", true);
 			FAST_CONNECTION_LIMIT = ServerSettings.getInt("FastConnectionLimit", 15);
 			NORMAL_CONNECTION_TIME = ServerSettings.getInt("NormalConnectionTime", 700);
 			FAST_CONNECTION_TIME = ServerSettings.getInt("FastConnectionTime", 350);
 			MAX_CONNECTION_PER_IP = ServerSettings.getInt("MaxConnectionPerIP", 50);
-			
+
 			// MMO
 			final PropertiesParser mmoSettings = new PropertiesParser(MMO_CONFIG_FILE);
-			
+
 			SELECTOR_CONFIG.SLEEP_TIME = mmoSettings.getLong("SelectorSleepTime", 10L);
 			SELECTOR_CONFIG.INTEREST_DELAY = mmoSettings.getLong("InterestDelay", 30L);
 			SELECTOR_CONFIG.MAX_SEND_PER_PASS = mmoSettings.getInt("MaxSendPerPass", 32);
 			SELECTOR_CONFIG.READ_BUFFER_SIZE = mmoSettings.getInt("ReadBufferSize", 65536);
 			SELECTOR_CONFIG.WRITE_BUFFER_SIZE = mmoSettings.getInt("WriteBufferSize", 131072);
 			SELECTOR_CONFIG.HELPER_BUFFER_COUNT = mmoSettings.getInt("BufferPoolSize", 64);
-			
+
 			// Load Telnet L2Properties file (if exists)
 			final PropertiesParser telnetSettings = new PropertiesParser(TELNET_FILE);
-			
+
 			IS_TELNET_ENABLED = telnetSettings.getBoolean("EnableTelnet", false);
-			
+
 			// Email
 			final PropertiesParser emailSettings = new PropertiesParser(EMAIL_CONFIG_FILE);
-			
+
 			EMAIL_SERVERINFO_NAME = emailSettings.getString("ServerInfoName", "Unconfigured L2J Server");
 			EMAIL_SERVERINFO_ADDRESS = emailSettings.getString("ServerInfoAddress", "info@myl2jserver.com");
-			
+
 			EMAIL_SYS_ENABLED = emailSettings.getBoolean("EmailSystemEnabled", false);
 			EMAIL_SYS_HOST = emailSettings.getString("SmtpServerHost", "smtp.gmail.com");
 			EMAIL_SYS_PORT = emailSettings.getInt("SmtpServerPort", 465);
@@ -3106,1142 +3014,1063 @@ public final class Config
 			EMAIL_SYS_USERNAME = emailSettings.getString("SmtpUsername", "user@gmail.com");
 			EMAIL_SYS_PASSWORD = emailSettings.getString("SmtpPassword", "password");
 			EMAIL_SYS_ADDRESS = emailSettings.getString("EmailSystemAddress", "noreply@myl2jserver.com");
-			EMAIL_SYS_SELECTQUERY = emailSettings.getString("EmailDBSelectQuery", "SELECT value FROM account_data WHERE account_name=? AND var='email_addr'");
+			EMAIL_SYS_SELECTQUERY = emailSettings.getString("EmailDBSelectQuery",
+					"SELECT value FROM account_data WHERE account_name=? AND var='email_addr'");
 			EMAIL_SYS_DBFIELD = emailSettings.getString("EmailDBField", "value");
-		}
-		else
-		{
+		} else {
 			_log.error("Could not Load Config: server mode was not set!");
 		}
 	}
-	
+
 	/**
 	 * Set a new value to a config parameter.
-	 * @param pName the name of the parameter whose value to change
+	 * 
+	 * @param pName  the name of the parameter whose value to change
 	 * @param pValue the new value of the parameter
-	 * @return {@code true} if the value of the parameter was changed, {@code false} otherwise
+	 * @return {@code true} if the value of the parameter was changed, {@code false}
+	 *         otherwise
 	 */
-	public static boolean setParameterValue(String pName, String pValue)
-	{
-		switch (pName.trim().toLowerCase())
-		{
-			// rates.ini
-			case "ratexp":
-				RATE_XP = Float.parseFloat(pValue);
-				break;
-			case "ratesp":
-				RATE_SP = Float.parseFloat(pValue);
-				break;
-			case "ratepartyxp":
-				RATE_PARTY_XP = Float.parseFloat(pValue);
-				break;
-			case "rateconsumablecost":
-				RATE_CONSUMABLE_COST = Float.parseFloat(pValue);
-				break;
-			case "rateextractable":
-				RATE_EXTRACTABLE = Float.parseFloat(pValue);
-				break;
-			case "ratedropitems":
-				RATE_DROP_ITEMS = Float.parseFloat(pValue);
-				break;
-			case "ratedropadena":
-				RATE_DROP_ITEMS_ID.put(Inventory.ADENA_ID, Float.parseFloat(pValue));
-				break;
-			case "rateraiddropitems":
-				RATE_DROP_ITEMS_BY_RAID = Float.parseFloat(pValue);
-				break;
-			case "ratedropspoil":
-				RATE_DROP_SPOIL = Float.parseFloat(pValue);
-				break;
-			case "ratedropmanor":
-				RATE_DROP_MANOR = Integer.parseInt(pValue);
-				break;
-			case "ratequestdrop":
-				RATE_QUEST_DROP = Float.parseFloat(pValue);
-				break;
-			case "ratequestreward":
-				RATE_QUEST_REWARD = Float.parseFloat(pValue);
-				break;
-			case "ratequestrewardxp":
-				RATE_QUEST_REWARD_XP = Float.parseFloat(pValue);
-				break;
-			case "ratequestrewardsp":
-				RATE_QUEST_REWARD_SP = Float.parseFloat(pValue);
-				break;
-			case "ratequestrewardadena":
-				RATE_QUEST_REWARD_ADENA = Float.parseFloat(pValue);
-				break;
-			case "usequestrewardmultipliers":
-				RATE_QUEST_REWARD_USE_MULTIPLIERS = Boolean.parseBoolean(pValue);
-				break;
-			case "ratequestrewardpotion":
-				RATE_QUEST_REWARD_POTION = Float.parseFloat(pValue);
-				break;
-			case "ratequestrewardscroll":
-				RATE_QUEST_REWARD_SCROLL = Float.parseFloat(pValue);
-				break;
-			case "ratequestrewardrecipe":
-				RATE_QUEST_REWARD_RECIPE = Float.parseFloat(pValue);
-				break;
-			case "ratequestrewardmaterial":
-				RATE_QUEST_REWARD_MATERIAL = Float.parseFloat(pValue);
-				break;
-			case "ratehellboundtrustincrease":
-				RATE_HB_TRUST_INCREASE = Float.parseFloat(pValue);
-				break;
-			case "ratehellboundtrustdecrease":
-				RATE_HB_TRUST_DECREASE = Float.parseFloat(pValue);
-				break;
-			case "ratevitalitylevel1":
-				RATE_VITALITY_LEVEL_1 = Float.parseFloat(pValue);
-				break;
-			case "ratevitalitylevel2":
-				RATE_VITALITY_LEVEL_2 = Float.parseFloat(pValue);
-				break;
-			case "ratevitalitylevel3":
-				RATE_VITALITY_LEVEL_3 = Float.parseFloat(pValue);
-				break;
-			case "ratevitalitylevel4":
-				RATE_VITALITY_LEVEL_4 = Float.parseFloat(pValue);
-				break;
-			case "raterecoverypeacezone":
-				RATE_RECOVERY_VITALITY_PEACE_ZONE = Float.parseFloat(pValue);
-				break;
-			case "ratevitalitylost":
-				RATE_VITALITY_LOST = Float.parseFloat(pValue);
-				break;
-			case "ratevitalitygain":
-				RATE_VITALITY_GAIN = Float.parseFloat(pValue);
-				break;
-			case "raterecoveryonreconnect":
-				RATE_RECOVERY_ON_RECONNECT = Float.parseFloat(pValue);
-				break;
-			case "ratekarmaexplost":
-				RATE_KARMA_EXP_LOST = Float.parseFloat(pValue);
-				break;
-			case "ratesiegeguardsprice":
-				RATE_SIEGE_GUARDS_PRICE = Float.parseFloat(pValue);
-				break;
-			case "ratecommonherbs":
-				RATE_DROP_COMMON_HERBS = Float.parseFloat(pValue);
-				break;
-			case "ratehpherbs":
-				RATE_DROP_HP_HERBS = Float.parseFloat(pValue);
-				break;
-			case "ratempherbs":
-				RATE_DROP_MP_HERBS = Float.parseFloat(pValue);
-				break;
-			case "ratespecialherbs":
-				RATE_DROP_SPECIAL_HERBS = Float.parseFloat(pValue);
-				break;
-			case "ratevitalityherbs":
-				RATE_DROP_VITALITY_HERBS = Float.parseFloat(pValue);
-				break;
-			case "playerdroplimit":
-				PLAYER_DROP_LIMIT = Integer.parseInt(pValue);
-				break;
-			case "playerratedrop":
-				PLAYER_RATE_DROP = Integer.parseInt(pValue);
-				break;
-			case "playerratedropitem":
-				PLAYER_RATE_DROP_ITEM = Integer.parseInt(pValue);
-				break;
-			case "playerratedropequip":
-				PLAYER_RATE_DROP_EQUIP = Integer.parseInt(pValue);
-				break;
-			case "playerratedropequipweapon":
-				PLAYER_RATE_DROP_EQUIP_WEAPON = Integer.parseInt(pValue);
-				break;
-			case "petxprate":
-				PET_XP_RATE = Float.parseFloat(pValue);
-				break;
-			case "petfoodrate":
-				PET_FOOD_RATE = Integer.parseInt(pValue);
-				break;
-			case "sineaterxprate":
-				SINEATER_XP_RATE = Float.parseFloat(pValue);
-				break;
-			case "karmadroplimit":
-				KARMA_DROP_LIMIT = Integer.parseInt(pValue);
-				break;
-			case "karmaratedrop":
-				KARMA_RATE_DROP = Integer.parseInt(pValue);
-				break;
-			case "karmaratedropitem":
-				KARMA_RATE_DROP_ITEM = Integer.parseInt(pValue);
-				break;
-			case "karmaratedropequip":
-				KARMA_RATE_DROP_EQUIP = Integer.parseInt(pValue);
-				break;
-			case "karmaratedropequipweapon":
-				KARMA_RATE_DROP_EQUIP_WEAPON = Integer.parseInt(pValue);
-				break;
-			case "autodestroydroppeditemafter":
-				AUTODESTROY_ITEM_AFTER = Integer.parseInt(pValue);
-				break;
-			case "destroyplayerdroppeditem":
-				DESTROY_DROPPED_PLAYER_ITEM = Boolean.parseBoolean(pValue);
-				break;
-			case "destroyequipableitem":
-				DESTROY_EQUIPABLE_PLAYER_ITEM = Boolean.parseBoolean(pValue);
-				break;
-			case "savedroppeditem":
-				SAVE_DROPPED_ITEM = Boolean.parseBoolean(pValue);
-				break;
-			case "emptydroppeditemtableafterload":
-				EMPTY_DROPPED_ITEM_TABLE_AFTER_LOAD = Boolean.parseBoolean(pValue);
-				break;
-			case "savedroppediteminterval":
-				SAVE_DROPPED_ITEM_INTERVAL = Integer.parseInt(pValue);
-				break;
-			case "cleardroppeditemtable":
-				CLEAR_DROPPED_ITEM_TABLE = Boolean.parseBoolean(pValue);
-				break;
-			case "precisedropcalculation":
-				PRECISE_DROP_CALCULATION = Boolean.parseBoolean(pValue);
-				break;
-			case "multipleitemdrop":
-				MULTIPLE_ITEM_DROP = Boolean.parseBoolean(pValue);
-				break;
-			case "deletecharafterdays":
-				DELETE_DAYS = Integer.parseInt(pValue);
-				break;
-			case "allowdiscarditem":
-				ALLOW_DISCARDITEM = Boolean.parseBoolean(pValue);
-				break;
-			case "allowrefund":
-				ALLOW_REFUND = Boolean.parseBoolean(pValue);
-				break;
-			case "allowwarehouse":
-				ALLOW_WAREHOUSE = Boolean.parseBoolean(pValue);
-				break;
-			case "allowwear":
-				ALLOW_WEAR = Boolean.parseBoolean(pValue);
-				break;
-			case "weardelay":
-				WEAR_DELAY = Integer.parseInt(pValue);
-				break;
-			case "wearprice":
-				WEAR_PRICE = Integer.parseInt(pValue);
-				break;
-			case "defaultfinishtime":
-				INSTANCE_FINISH_TIME = Integer.parseInt(pValue);
-				break;
-			case "restoreplayerinstance":
-				RESTORE_PLAYER_INSTANCE = Boolean.parseBoolean(pValue);
-				break;
-			case "allowsummonininstance":
-				ALLOW_SUMMON_IN_INSTANCE = Boolean.parseBoolean(pValue);
-				break;
-			case "ejectdeadplayertime":
-				EJECT_DEAD_PLAYER_TIME = Integer.parseInt(pValue);
-				break;
-			case "allowwater":
-				ALLOW_WATER = Boolean.parseBoolean(pValue);
-				break;
-			case "allowrentpet":
-				ALLOW_RENTPET = Boolean.parseBoolean(pValue);
-				break;
-			case "boatbroadcastradius":
-				BOAT_BROADCAST_RADIUS = Integer.parseInt(pValue);
-				break;
-			case "allowcursedweapons":
-				ALLOW_CURSED_WEAPONS = Boolean.parseBoolean(pValue);
-				break;
-			case "allowmanor":
-				ALLOW_MANOR = Boolean.parseBoolean(pValue);
-				break;
-			case "allowpetwalkers":
-				ALLOW_PET_WALKERS = Boolean.parseBoolean(pValue);
-				break;
-			case "bypassvalidation":
-				BYPASS_VALIDATION = Boolean.parseBoolean(pValue);
-				break;
-			case "enablecommunity":
-				ENABLE_COMMUNITY = Boolean.parseBoolean(pValue);
-				break;
-			case "bbsdefault":
-				BBS_DEFAULT = pValue;
-				break;
-			case "showservernews":
-				SERVER_NEWS = Boolean.parseBoolean(pValue);
-				break;
-			case "shownpclevel":
-				SHOW_NPC_LVL = Boolean.parseBoolean(pValue);
-				break;
-			case "showcrestwithoutquest":
-				SHOW_CREST_WITHOUT_QUEST = Boolean.parseBoolean(pValue);
-				break;
-			case "forceinventoryupdate":
-				FORCE_INVENTORY_UPDATE = Boolean.parseBoolean(pValue);
-				break;
-			case "autodeleteinvalidquestdata":
-				AUTODELETE_INVALID_QUEST_DATA = Boolean.parseBoolean(pValue);
-				break;
-			case "maximumonlineusers":
-				MAXIMUM_ONLINE_USERS = Integer.parseInt(pValue);
-				break;
-			case "peacezonemode":
-				PEACE_ZONE_MODE = Integer.parseInt(pValue);
-				break;
-			case "checkknownlist":
-				CHECK_KNOWN = Boolean.parseBoolean(pValue);
-				break;
-			case "maxdriftrange":
-				MAX_DRIFT_RANGE = Integer.parseInt(pValue);
-				break;
-			case "usedeepbluedroprules":
-				DEEPBLUE_DROP_RULES = Boolean.parseBoolean(pValue);
-				break;
-			case "usedeepbluedroprulesraid":
-				DEEPBLUE_DROP_RULES_RAID = Boolean.parseBoolean(pValue);
-				break;
-			case "guardattackaggromob":
-				GUARD_ATTACK_AGGRO_MOB = Boolean.parseBoolean(pValue);
-				break;
-			case "cancellessereffect":
-				EFFECT_CANCELING = Boolean.parseBoolean(pValue);
-				break;
-			case "maximumslotsfornodwarf":
-				INVENTORY_MAXIMUM_NO_DWARF = Integer.parseInt(pValue);
-				break;
-			case "maximumslotsfordwarf":
-				INVENTORY_MAXIMUM_DWARF = Integer.parseInt(pValue);
-				break;
-			case "maximumslotsforgmplayer":
-				INVENTORY_MAXIMUM_GM = Integer.parseInt(pValue);
-				break;
-			case "maximumslotsforquestitems":
-				INVENTORY_MAXIMUM_QUEST_ITEMS = Integer.parseInt(pValue);
-				break;
-			case "maximumwarehouseslotsfornodwarf":
-				WAREHOUSE_SLOTS_NO_DWARF = Integer.parseInt(pValue);
-				break;
-			case "maximumwarehouseslotsfordwarf":
-				WAREHOUSE_SLOTS_DWARF = Integer.parseInt(pValue);
-				break;
-			case "maximumwarehouseslotsforclan":
-				WAREHOUSE_SLOTS_CLAN = Integer.parseInt(pValue);
-				break;
-			case "enchantchanceelementstone":
-				ENCHANT_CHANCE_ELEMENT_STONE = Integer.parseInt(pValue);
-				break;
-			case "enchantchanceelementcrystal":
-				ENCHANT_CHANCE_ELEMENT_CRYSTAL = Integer.parseInt(pValue);
-				break;
-			case "enchantchanceelementjewel":
-				ENCHANT_CHANCE_ELEMENT_JEWEL = Integer.parseInt(pValue);
-				break;
-			case "enchantchanceelementenergy":
-				ENCHANT_CHANCE_ELEMENT_ENERGY = Integer.parseInt(pValue);
-				break;
-			case "augmentationngskillchance":
-				AUGMENTATION_NG_SKILL_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "augmentationngglowchance":
-				AUGMENTATION_NG_GLOW_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "augmentationmidskillchance":
-				AUGMENTATION_MID_SKILL_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "augmentationmidglowchance":
-				AUGMENTATION_MID_GLOW_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "augmentationhighskillchance":
-				AUGMENTATION_HIGH_SKILL_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "augmentationhighglowchance":
-				AUGMENTATION_HIGH_GLOW_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "augmentationtopskillchance":
-				AUGMENTATION_TOP_SKILL_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "augmentationtopglowchance":
-				AUGMENTATION_TOP_GLOW_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "augmentationbasestatchance":
-				AUGMENTATION_BASESTAT_CHANCE = Integer.parseInt(pValue);
-				break;
-			case "hpregenmultiplier":
-				HP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
-				break;
-			case "mpregenmultiplier":
-				MP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
-				break;
-			case "cpregenmultiplier":
-				CP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
-				break;
-			case "raidhpregenmultiplier":
-				RAID_HP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
-				break;
-			case "raidmpregenmultiplier":
-				RAID_MP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
-				break;
-			case "raidpdefencemultiplier":
-				RAID_PDEFENCE_MULTIPLIER = Double.parseDouble(pValue) / 100;
-				break;
-			case "raidmdefencemultiplier":
-				RAID_MDEFENCE_MULTIPLIER = Double.parseDouble(pValue) / 100;
-				break;
-			case "raidpattackmultiplier":
-				RAID_PATTACK_MULTIPLIER = Double.parseDouble(pValue) / 100;
-				break;
-			case "raidmattackmultiplier":
-				RAID_MATTACK_MULTIPLIER = Double.parseDouble(pValue) / 100;
-				break;
-			case "raidminionrespawntime":
-				RAID_MINION_RESPAWN_TIMER = Integer.parseInt(pValue);
-				break;
-			case "raidchaostime":
-				RAID_CHAOS_TIME = Integer.parseInt(pValue);
-				break;
-			case "grandchaostime":
-				GRAND_CHAOS_TIME = Integer.parseInt(pValue);
-				break;
-			case "minionchaostime":
-				MINION_CHAOS_TIME = Integer.parseInt(pValue);
-				break;
-			case "startingadena":
-				STARTING_ADENA = Long.parseLong(pValue);
-				break;
-			case "startinglevel":
-				STARTING_LEVEL = Byte.parseByte(pValue);
-				break;
-			case "startingsp":
-				STARTING_SP = Integer.parseInt(pValue);
-				break;
-			case "unstuckinterval":
-				UNSTUCK_INTERVAL = Integer.parseInt(pValue);
-				break;
-			case "teleportwatchdogtimeout":
-				TELEPORT_WATCHDOG_TIMEOUT = Integer.parseInt(pValue);
-				break;
-			case "playerspawnprotection":
-				PLAYER_SPAWN_PROTECTION = Integer.parseInt(pValue);
-				break;
-			case "playerfakedeathupprotection":
-				PLAYER_FAKEDEATH_UP_PROTECTION = Integer.parseInt(pValue);
-				break;
-			case "partyxpcutoffmethod":
-				PARTY_XP_CUTOFF_METHOD = pValue;
-				break;
-			case "partyxpcutoffpercent":
-				PARTY_XP_CUTOFF_PERCENT = Double.parseDouble(pValue);
-				break;
-			case "partyxpcutofflevel":
-				PARTY_XP_CUTOFF_LEVEL = Integer.parseInt(pValue);
-				break;
-			case "respawnrestorecp":
-				RESPAWN_RESTORE_CP = Double.parseDouble(pValue) / 100;
-				break;
-			case "respawnrestorehp":
-				RESPAWN_RESTORE_HP = Double.parseDouble(pValue) / 100;
-				break;
-			case "respawnrestoremp":
-				RESPAWN_RESTORE_MP = Double.parseDouble(pValue) / 100;
-				break;
-			case "maxpvtstoresellslotsdwarf":
-				MAX_PVTSTORESELL_SLOTS_DWARF = Integer.parseInt(pValue);
-				break;
-			case "maxpvtstoresellslotsother":
-				MAX_PVTSTORESELL_SLOTS_OTHER = Integer.parseInt(pValue);
-				break;
-			case "maxpvtstorebuyslotsdwarf":
-				MAX_PVTSTOREBUY_SLOTS_DWARF = Integer.parseInt(pValue);
-				break;
-			case "maxpvtstorebuyslotsother":
-				MAX_PVTSTOREBUY_SLOTS_OTHER = Integer.parseInt(pValue);
-				break;
-			case "storeskillcooltime":
-				STORE_SKILL_COOLTIME = Boolean.parseBoolean(pValue);
-				break;
-			case "subclassstoreskillcooltime":
-				SUBCLASS_STORE_SKILL_COOLTIME = Boolean.parseBoolean(pValue);
-				break;
-			case "announcemammonspawn":
-				ANNOUNCE_MAMMON_SPAWN = Boolean.parseBoolean(pValue);
-				break;
-			case "altgamecreation":
-				ALT_GAME_CREATION = Boolean.parseBoolean(pValue);
-				break;
-			case "altgamecreationspeed":
-				ALT_GAME_CREATION_SPEED = Double.parseDouble(pValue);
-				break;
-			case "altgamecreationxprate":
-				ALT_GAME_CREATION_XP_RATE = Double.parseDouble(pValue);
-				break;
-			case "altgamecreationrarexpsprate":
-				ALT_GAME_CREATION_RARE_XPSP_RATE = Double.parseDouble(pValue);
-				break;
-			case "altgamecreationsprate":
-				ALT_GAME_CREATION_SP_RATE = Double.parseDouble(pValue);
-				break;
-			case "altweightlimit":
-				ALT_WEIGHT_LIMIT = Double.parseDouble(pValue);
-				break;
-			case "altblacksmithuserecipes":
-				ALT_BLACKSMITH_USE_RECIPES = Boolean.parseBoolean(pValue);
-				break;
-			case "altgameskilllearn":
-				ALT_GAME_SKILL_LEARN = Boolean.parseBoolean(pValue);
-				break;
-			case "removecastlecirclets":
-				REMOVE_CASTLE_CIRCLETS = Boolean.parseBoolean(pValue);
-				break;
-			case "reputationscoreperkill":
-				REPUTATION_SCORE_PER_KILL = Integer.parseInt(pValue);
-				break;
-			case "altgamecancelbyhit":
-				ALT_GAME_CANCEL_BOW = pValue.equalsIgnoreCase("bow") || pValue.equalsIgnoreCase("all");
-				ALT_GAME_CANCEL_CAST = pValue.equalsIgnoreCase("cast") || pValue.equalsIgnoreCase("all");
-				break;
-			case "altshieldblocks":
-				ALT_GAME_SHIELD_BLOCKS = Boolean.parseBoolean(pValue);
-				break;
-			case "altperfectshieldblockrate":
-				ALT_PERFECT_SHLD_BLOCK = Integer.parseInt(pValue);
-				break;
-			case "delevel":
-				ALT_GAME_DELEVEL = Boolean.parseBoolean(pValue);
-				break;
-			case "magicfailures":
-				ALT_GAME_MAGICFAILURES = Boolean.parseBoolean(pValue);
-				break;
-			case "altmobagroinpeacezone":
-				ALT_MOB_AGRO_IN_PEACEZONE = Boolean.parseBoolean(pValue);
-				break;
-			case "altgameexponentxp":
-				ALT_GAME_EXPONENT_XP = Float.parseFloat(pValue);
-				break;
-			case "altgameexponentsp":
-				ALT_GAME_EXPONENT_SP = Float.parseFloat(pValue);
-				break;
-			case "allowclassmasters":
-				ALLOW_CLASS_MASTERS = Boolean.parseBoolean(pValue);
-				break;
-			case "allowentiretree":
-				ALLOW_ENTIRE_TREE = Boolean.parseBoolean(pValue);
-				break;
-			case "alternateclassmaster":
-				ALTERNATE_CLASS_MASTER = Boolean.parseBoolean(pValue);
-				break;
-			case "altpartyrange":
-				ALT_PARTY_RANGE = Integer.parseInt(pValue);
-				break;
-			case "altpartyrange2":
-				ALT_PARTY_RANGE2 = Integer.parseInt(pValue);
-				break;
-			case "altleavepartyleader":
-				ALT_LEAVE_PARTY_LEADER = Boolean.parseBoolean(pValue);
-				break;
-			case "craftingenabled":
-				IS_CRAFTING_ENABLED = Boolean.parseBoolean(pValue);
-				break;
-			case "craftmasterwork":
-				CRAFT_MASTERWORK = Boolean.parseBoolean(pValue);
-				break;
-			case "lifecrystalneeded":
-				LIFE_CRYSTAL_NEEDED = Boolean.parseBoolean(pValue);
-				break;
-			case "autoloot":
-				AUTO_LOOT = Boolean.parseBoolean(pValue);
-				break;
-			case "autolootraids":
-				AUTO_LOOT_RAIDS = Boolean.parseBoolean(pValue);
-				break;
-			case "autolootherbs":
-				AUTO_LOOT_HERBS = Boolean.parseBoolean(pValue);
-				break;
-			case "altkarmaplayercanbekilledinpeacezone":
-				ALT_GAME_KARMA_PLAYER_CAN_BE_KILLED_IN_PEACEZONE = Boolean.parseBoolean(pValue);
-				break;
-			case "altkarmaplayercanshop":
-				ALT_GAME_KARMA_PLAYER_CAN_SHOP = Boolean.parseBoolean(pValue);
-				break;
-			case "altkarmaplayercanusegk":
-				ALT_GAME_KARMA_PLAYER_CAN_USE_GK = Boolean.parseBoolean(pValue);
-				break;
-			case "altkarmaplayercanteleport":
-				ALT_GAME_KARMA_PLAYER_CAN_TELEPORT = Boolean.parseBoolean(pValue);
-				break;
-			case "altkarmaplayercantrade":
-				ALT_GAME_KARMA_PLAYER_CAN_TRADE = Boolean.parseBoolean(pValue);
-				break;
-			case "altkarmaplayercanusewarehouse":
-				ALT_GAME_KARMA_PLAYER_CAN_USE_WAREHOUSE = Boolean.parseBoolean(pValue);
-				break;
-			case "maxpersonalfamepoints":
-				MAX_PERSONAL_FAME_POINTS = Integer.parseInt(pValue);
-				break;
-			case "fortresszonefametaskfrequency":
-				FORTRESS_ZONE_FAME_TASK_FREQUENCY = Integer.parseInt(pValue);
-				break;
-			case "fortresszonefameaquirepoints":
-				FORTRESS_ZONE_FAME_AQUIRE_POINTS = Integer.parseInt(pValue);
-				break;
-			case "castlezonefametaskfrequency":
-				CASTLE_ZONE_FAME_TASK_FREQUENCY = Integer.parseInt(pValue);
-				break;
-			case "castlezonefameaquirepoints":
-				CASTLE_ZONE_FAME_AQUIRE_POINTS = Integer.parseInt(pValue);
-				break;
-			case "altcastlefordawn":
-				ALT_GAME_CASTLE_DAWN = Boolean.parseBoolean(pValue);
-				break;
-			case "altcastlefordusk":
-				ALT_GAME_CASTLE_DUSK = Boolean.parseBoolean(pValue);
-				break;
-			case "altrequireclancastle":
-				ALT_GAME_REQUIRE_CLAN_CASTLE = Boolean.parseBoolean(pValue);
-				break;
-			case "altfreeteleporting":
-				ALT_GAME_FREE_TELEPORT = Boolean.parseBoolean(pValue);
-				break;
-			case "altsubclasswithoutquests":
-				ALT_GAME_SUBCLASS_WITHOUT_QUESTS = Boolean.parseBoolean(pValue);
-				break;
-			case "altsubclasseverywhere":
-				ALT_GAME_SUBCLASS_EVERYWHERE = Boolean.parseBoolean(pValue);
-				break;
-			case "altmemberscanwithdrawfromclanwh":
-				ALT_MEMBERS_CAN_WITHDRAW_FROM_CLANWH = Boolean.parseBoolean(pValue);
-				break;
-			case "dwarfrecipelimit":
-				DWARF_RECIPE_LIMIT = Integer.parseInt(pValue);
-				break;
-			case "commonrecipelimit":
-				COMMON_RECIPE_LIMIT = Integer.parseInt(pValue);
-				break;
-			case "dressme":
-				L2JMOD_DRESS_ME_ENABLED = Boolean.parseBoolean(pValue);
-				break;
-			case "allowwedding":
-				L2JMOD_ALLOW_WEDDING = Boolean.parseBoolean(pValue);
-				break;
-			case "weddingprice":
-				L2JMOD_WEDDING_PRICE = Integer.parseInt(pValue);
-				break;
-			case "weddingpunishinfidelity":
-				L2JMOD_WEDDING_PUNISH_INFIDELITY = Boolean.parseBoolean(pValue);
-				break;
-			case "weddingteleport":
-				L2JMOD_WEDDING_TELEPORT = Boolean.parseBoolean(pValue);
-				break;
-			case "weddingteleportprice":
-				L2JMOD_WEDDING_TELEPORT_PRICE = Integer.parseInt(pValue);
-				break;
-			case "weddingteleportduration":
-				L2JMOD_WEDDING_TELEPORT_DURATION = Integer.parseInt(pValue);
-				break;
-			case "weddingallowsamesex":
-				L2JMOD_WEDDING_SAMESEX = Boolean.parseBoolean(pValue);
-				break;
-			case "weddingformalwear":
-				L2JMOD_WEDDING_FORMALWEAR = Boolean.parseBoolean(pValue);
-				break;
-			case "weddingdivorcecosts":
-				L2JMOD_WEDDING_DIVORCE_COSTS = Integer.parseInt(pValue);
-				break;
-			case "enablewarehousesortingclan":
-				L2JMOD_ENABLE_WAREHOUSESORTING_CLAN = Boolean.parseBoolean(pValue);
-				break;
-			case "enablewarehousesortingprivate":
-				L2JMOD_ENABLE_WAREHOUSESORTING_PRIVATE = Boolean.parseBoolean(pValue);
-				break;
-			case "enablemanapotionsupport":
-				L2JMOD_ENABLE_MANA_POTIONS_SUPPORT = Boolean.parseBoolean(pValue);
-				break;
-			case "displayservertime":
-				L2JMOD_DISPLAY_SERVER_TIME = Boolean.parseBoolean(pValue);
-				break;
-			case "antifeedenable":
-				L2JMOD_ANTIFEED_ENABLE = Boolean.parseBoolean(pValue);
-				break;
-			case "antifeeddualbox":
-				L2JMOD_ANTIFEED_DUALBOX = Boolean.parseBoolean(pValue);
-				break;
-			case "antifeeddisconnectedasdualbox":
-				L2JMOD_ANTIFEED_DISCONNECTED_AS_DUALBOX = Boolean.parseBoolean(pValue);
-				break;
-			case "antifeedinterval":
-				L2JMOD_ANTIFEED_INTERVAL = 1000 * Integer.parseInt(pValue);
-				break;
-			case "cangmdropequipment":
-				KARMA_DROP_GM = Boolean.parseBoolean(pValue);
-				break;
-			case "awardpkkillpvppoint":
-				KARMA_AWARD_PK_KILL = Boolean.parseBoolean(pValue);
-				break;
-			case "minimumpkrequiredtodrop":
-				KARMA_PK_LIMIT = Integer.parseInt(pValue);
-				break;
-			case "pvpvsnormaltime":
-				PVP_NORMAL_TIME = Integer.parseInt(pValue);
-				break;
-			case "pvpvspvptime":
-				PVP_PVP_TIME = Integer.parseInt(pValue);
-				break;
-			case "globalchat":
-				DEFAULT_GLOBAL_CHAT = pValue;
-				break;
-			case "tradechat":
-				DEFAULT_TRADE_CHAT = pValue;
-				break;
-			default:
-				try
-				{
-					// TODO: stupid GB configs...
-					if (!pName.startsWith("Interval_") && !pName.startsWith("Random_"))
-					{
-						pName = pName.toUpperCase();
-					}
-					Field clazField = Config.class.getField(pName);
-					int modifiers = clazField.getModifiers();
-					// just in case :)
-					if (!Modifier.isStatic(modifiers) || !Modifier.isPublic(modifiers) || Modifier.isFinal(modifiers))
-					{
-						throw new SecurityException("Cannot modify non public, non static or final config!");
-					}
-					
-					if (clazField.getType() == int.class)
-					{
-						clazField.setInt(clazField, Integer.parseInt(pValue));
-					}
-					else if (clazField.getType() == short.class)
-					{
-						clazField.setShort(clazField, Short.parseShort(pValue));
-					}
-					else if (clazField.getType() == byte.class)
-					{
-						clazField.setByte(clazField, Byte.parseByte(pValue));
-					}
-					else if (clazField.getType() == long.class)
-					{
-						clazField.setLong(clazField, Long.parseLong(pValue));
-					}
-					else if (clazField.getType() == float.class)
-					{
-						clazField.setFloat(clazField, Float.parseFloat(pValue));
-					}
-					else if (clazField.getType() == double.class)
-					{
-						clazField.setDouble(clazField, Double.parseDouble(pValue));
-					}
-					else if (clazField.getType() == boolean.class)
-					{
-						clazField.setBoolean(clazField, Boolean.parseBoolean(pValue));
-					}
-					else if (clazField.getType() == String.class)
-					{
-						clazField.set(clazField, pValue);
-					}
-					else
-					{
-						return false;
-					}
+	public static boolean setParameterValue(String pName, String pValue) {
+		switch (pName.trim().toLowerCase()) {
+		// rates.ini
+		case "ratexp":
+			RATE_XP = Float.parseFloat(pValue);
+			break;
+		case "ratesp":
+			RATE_SP = Float.parseFloat(pValue);
+			break;
+		case "ratepartyxp":
+			RATE_PARTY_XP = Float.parseFloat(pValue);
+			break;
+		case "rateconsumablecost":
+			RATE_CONSUMABLE_COST = Float.parseFloat(pValue);
+			break;
+		case "rateextractable":
+			RATE_EXTRACTABLE = Float.parseFloat(pValue);
+			break;
+		case "ratedropitems":
+			RATE_DROP_ITEMS = Float.parseFloat(pValue);
+			break;
+		case "ratedropadena":
+			RATE_DROP_ITEMS_ID.put(Inventory.ADENA_ID, Float.parseFloat(pValue));
+			break;
+		case "rateraiddropitems":
+			RATE_DROP_ITEMS_BY_RAID = Float.parseFloat(pValue);
+			break;
+		case "ratedropspoil":
+			RATE_DROP_SPOIL = Float.parseFloat(pValue);
+			break;
+		case "ratedropmanor":
+			RATE_DROP_MANOR = Integer.parseInt(pValue);
+			break;
+		case "ratequestdrop":
+			RATE_QUEST_DROP = Float.parseFloat(pValue);
+			break;
+		case "ratequestreward":
+			RATE_QUEST_REWARD = Float.parseFloat(pValue);
+			break;
+		case "ratequestrewardxp":
+			RATE_QUEST_REWARD_XP = Float.parseFloat(pValue);
+			break;
+		case "ratequestrewardsp":
+			RATE_QUEST_REWARD_SP = Float.parseFloat(pValue);
+			break;
+		case "ratequestrewardadena":
+			RATE_QUEST_REWARD_ADENA = Float.parseFloat(pValue);
+			break;
+		case "usequestrewardmultipliers":
+			RATE_QUEST_REWARD_USE_MULTIPLIERS = Boolean.parseBoolean(pValue);
+			break;
+		case "ratequestrewardpotion":
+			RATE_QUEST_REWARD_POTION = Float.parseFloat(pValue);
+			break;
+		case "ratequestrewardscroll":
+			RATE_QUEST_REWARD_SCROLL = Float.parseFloat(pValue);
+			break;
+		case "ratequestrewardrecipe":
+			RATE_QUEST_REWARD_RECIPE = Float.parseFloat(pValue);
+			break;
+		case "ratequestrewardmaterial":
+			RATE_QUEST_REWARD_MATERIAL = Float.parseFloat(pValue);
+			break;
+		case "ratehellboundtrustincrease":
+			RATE_HB_TRUST_INCREASE = Float.parseFloat(pValue);
+			break;
+		case "ratehellboundtrustdecrease":
+			RATE_HB_TRUST_DECREASE = Float.parseFloat(pValue);
+			break;
+		case "ratevitalitylevel1":
+			RATE_VITALITY_LEVEL_1 = Float.parseFloat(pValue);
+			break;
+		case "ratevitalitylevel2":
+			RATE_VITALITY_LEVEL_2 = Float.parseFloat(pValue);
+			break;
+		case "ratevitalitylevel3":
+			RATE_VITALITY_LEVEL_3 = Float.parseFloat(pValue);
+			break;
+		case "ratevitalitylevel4":
+			RATE_VITALITY_LEVEL_4 = Float.parseFloat(pValue);
+			break;
+		case "raterecoverypeacezone":
+			RATE_RECOVERY_VITALITY_PEACE_ZONE = Float.parseFloat(pValue);
+			break;
+		case "ratevitalitylost":
+			RATE_VITALITY_LOST = Float.parseFloat(pValue);
+			break;
+		case "ratevitalitygain":
+			RATE_VITALITY_GAIN = Float.parseFloat(pValue);
+			break;
+		case "raterecoveryonreconnect":
+			RATE_RECOVERY_ON_RECONNECT = Float.parseFloat(pValue);
+			break;
+		case "ratekarmaexplost":
+			RATE_KARMA_EXP_LOST = Float.parseFloat(pValue);
+			break;
+		case "ratesiegeguardsprice":
+			RATE_SIEGE_GUARDS_PRICE = Float.parseFloat(pValue);
+			break;
+		case "ratecommonherbs":
+			RATE_DROP_COMMON_HERBS = Float.parseFloat(pValue);
+			break;
+		case "ratehpherbs":
+			RATE_DROP_HP_HERBS = Float.parseFloat(pValue);
+			break;
+		case "ratempherbs":
+			RATE_DROP_MP_HERBS = Float.parseFloat(pValue);
+			break;
+		case "ratespecialherbs":
+			RATE_DROP_SPECIAL_HERBS = Float.parseFloat(pValue);
+			break;
+		case "ratevitalityherbs":
+			RATE_DROP_VITALITY_HERBS = Float.parseFloat(pValue);
+			break;
+		case "playerdroplimit":
+			PLAYER_DROP_LIMIT = Integer.parseInt(pValue);
+			break;
+		case "playerratedrop":
+			PLAYER_RATE_DROP = Integer.parseInt(pValue);
+			break;
+		case "playerratedropitem":
+			PLAYER_RATE_DROP_ITEM = Integer.parseInt(pValue);
+			break;
+		case "playerratedropequip":
+			PLAYER_RATE_DROP_EQUIP = Integer.parseInt(pValue);
+			break;
+		case "playerratedropequipweapon":
+			PLAYER_RATE_DROP_EQUIP_WEAPON = Integer.parseInt(pValue);
+			break;
+		case "petxprate":
+			PET_XP_RATE = Float.parseFloat(pValue);
+			break;
+		case "petfoodrate":
+			PET_FOOD_RATE = Integer.parseInt(pValue);
+			break;
+		case "sineaterxprate":
+			SINEATER_XP_RATE = Float.parseFloat(pValue);
+			break;
+		case "karmadroplimit":
+			KARMA_DROP_LIMIT = Integer.parseInt(pValue);
+			break;
+		case "karmaratedrop":
+			KARMA_RATE_DROP = Integer.parseInt(pValue);
+			break;
+		case "karmaratedropitem":
+			KARMA_RATE_DROP_ITEM = Integer.parseInt(pValue);
+			break;
+		case "karmaratedropequip":
+			KARMA_RATE_DROP_EQUIP = Integer.parseInt(pValue);
+			break;
+		case "karmaratedropequipweapon":
+			KARMA_RATE_DROP_EQUIP_WEAPON = Integer.parseInt(pValue);
+			break;
+		case "autodestroydroppeditemafter":
+			AUTODESTROY_ITEM_AFTER = Integer.parseInt(pValue);
+			break;
+		case "destroyplayerdroppeditem":
+			DESTROY_DROPPED_PLAYER_ITEM = Boolean.parseBoolean(pValue);
+			break;
+		case "destroyequipableitem":
+			DESTROY_EQUIPABLE_PLAYER_ITEM = Boolean.parseBoolean(pValue);
+			break;
+		case "savedroppeditem":
+			SAVE_DROPPED_ITEM = Boolean.parseBoolean(pValue);
+			break;
+		case "emptydroppeditemtableafterload":
+			EMPTY_DROPPED_ITEM_TABLE_AFTER_LOAD = Boolean.parseBoolean(pValue);
+			break;
+		case "savedroppediteminterval":
+			SAVE_DROPPED_ITEM_INTERVAL = Integer.parseInt(pValue);
+			break;
+		case "cleardroppeditemtable":
+			CLEAR_DROPPED_ITEM_TABLE = Boolean.parseBoolean(pValue);
+			break;
+		case "precisedropcalculation":
+			PRECISE_DROP_CALCULATION = Boolean.parseBoolean(pValue);
+			break;
+		case "multipleitemdrop":
+			MULTIPLE_ITEM_DROP = Boolean.parseBoolean(pValue);
+			break;
+		case "deletecharafterdays":
+			DELETE_DAYS = Integer.parseInt(pValue);
+			break;
+		case "allowdiscarditem":
+			ALLOW_DISCARDITEM = Boolean.parseBoolean(pValue);
+			break;
+		case "allowrefund":
+			ALLOW_REFUND = Boolean.parseBoolean(pValue);
+			break;
+		case "allowwarehouse":
+			ALLOW_WAREHOUSE = Boolean.parseBoolean(pValue);
+			break;
+		case "allowwear":
+			ALLOW_WEAR = Boolean.parseBoolean(pValue);
+			break;
+		case "weardelay":
+			WEAR_DELAY = Integer.parseInt(pValue);
+			break;
+		case "wearprice":
+			WEAR_PRICE = Integer.parseInt(pValue);
+			break;
+		case "defaultfinishtime":
+			INSTANCE_FINISH_TIME = Integer.parseInt(pValue);
+			break;
+		case "restoreplayerinstance":
+			RESTORE_PLAYER_INSTANCE = Boolean.parseBoolean(pValue);
+			break;
+		case "allowsummonininstance":
+			ALLOW_SUMMON_IN_INSTANCE = Boolean.parseBoolean(pValue);
+			break;
+		case "ejectdeadplayertime":
+			EJECT_DEAD_PLAYER_TIME = Integer.parseInt(pValue);
+			break;
+		case "allowwater":
+			ALLOW_WATER = Boolean.parseBoolean(pValue);
+			break;
+		case "allowrentpet":
+			ALLOW_RENTPET = Boolean.parseBoolean(pValue);
+			break;
+		case "boatbroadcastradius":
+			BOAT_BROADCAST_RADIUS = Integer.parseInt(pValue);
+			break;
+		case "allowcursedweapons":
+			ALLOW_CURSED_WEAPONS = Boolean.parseBoolean(pValue);
+			break;
+		case "allowmanor":
+			ALLOW_MANOR = Boolean.parseBoolean(pValue);
+			break;
+		case "allowpetwalkers":
+			ALLOW_PET_WALKERS = Boolean.parseBoolean(pValue);
+			break;
+		case "bypassvalidation":
+			BYPASS_VALIDATION = Boolean.parseBoolean(pValue);
+			break;
+		case "enablecommunity":
+			ENABLE_COMMUNITY = Boolean.parseBoolean(pValue);
+			break;
+		case "bbsdefault":
+			BBS_DEFAULT = pValue;
+			break;
+		case "showservernews":
+			SERVER_NEWS = Boolean.parseBoolean(pValue);
+			break;
+		case "shownpclevel":
+			SHOW_NPC_LVL = Boolean.parseBoolean(pValue);
+			break;
+		case "showcrestwithoutquest":
+			SHOW_CREST_WITHOUT_QUEST = Boolean.parseBoolean(pValue);
+			break;
+		case "forceinventoryupdate":
+			FORCE_INVENTORY_UPDATE = Boolean.parseBoolean(pValue);
+			break;
+		case "autodeleteinvalidquestdata":
+			AUTODELETE_INVALID_QUEST_DATA = Boolean.parseBoolean(pValue);
+			break;
+		case "maximumonlineusers":
+			MAXIMUM_ONLINE_USERS = Integer.parseInt(pValue);
+			break;
+		case "peacezonemode":
+			PEACE_ZONE_MODE = Integer.parseInt(pValue);
+			break;
+		case "checkknownlist":
+			CHECK_KNOWN = Boolean.parseBoolean(pValue);
+			break;
+		case "maxdriftrange":
+			MAX_DRIFT_RANGE = Integer.parseInt(pValue);
+			break;
+		case "usedeepbluedroprules":
+			DEEPBLUE_DROP_RULES = Boolean.parseBoolean(pValue);
+			break;
+		case "usedeepbluedroprulesraid":
+			DEEPBLUE_DROP_RULES_RAID = Boolean.parseBoolean(pValue);
+			break;
+		case "guardattackaggromob":
+			GUARD_ATTACK_AGGRO_MOB = Boolean.parseBoolean(pValue);
+			break;
+		case "cancellessereffect":
+			EFFECT_CANCELING = Boolean.parseBoolean(pValue);
+			break;
+		case "maximumslotsfornodwarf":
+			INVENTORY_MAXIMUM_NO_DWARF = Integer.parseInt(pValue);
+			break;
+		case "maximumslotsfordwarf":
+			INVENTORY_MAXIMUM_DWARF = Integer.parseInt(pValue);
+			break;
+		case "maximumslotsforgmplayer":
+			INVENTORY_MAXIMUM_GM = Integer.parseInt(pValue);
+			break;
+		case "maximumslotsforquestitems":
+			INVENTORY_MAXIMUM_QUEST_ITEMS = Integer.parseInt(pValue);
+			break;
+		case "maximumwarehouseslotsfornodwarf":
+			WAREHOUSE_SLOTS_NO_DWARF = Integer.parseInt(pValue);
+			break;
+		case "maximumwarehouseslotsfordwarf":
+			WAREHOUSE_SLOTS_DWARF = Integer.parseInt(pValue);
+			break;
+		case "maximumwarehouseslotsforclan":
+			WAREHOUSE_SLOTS_CLAN = Integer.parseInt(pValue);
+			break;
+		case "enchantchanceelementstone":
+			ENCHANT_CHANCE_ELEMENT_STONE = Integer.parseInt(pValue);
+			break;
+		case "enchantchanceelementcrystal":
+			ENCHANT_CHANCE_ELEMENT_CRYSTAL = Integer.parseInt(pValue);
+			break;
+		case "enchantchanceelementjewel":
+			ENCHANT_CHANCE_ELEMENT_JEWEL = Integer.parseInt(pValue);
+			break;
+		case "enchantchanceelementenergy":
+			ENCHANT_CHANCE_ELEMENT_ENERGY = Integer.parseInt(pValue);
+			break;
+		case "augmentationngskillchance":
+			AUGMENTATION_NG_SKILL_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "augmentationngglowchance":
+			AUGMENTATION_NG_GLOW_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "augmentationmidskillchance":
+			AUGMENTATION_MID_SKILL_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "augmentationmidglowchance":
+			AUGMENTATION_MID_GLOW_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "augmentationhighskillchance":
+			AUGMENTATION_HIGH_SKILL_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "augmentationhighglowchance":
+			AUGMENTATION_HIGH_GLOW_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "augmentationtopskillchance":
+			AUGMENTATION_TOP_SKILL_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "augmentationtopglowchance":
+			AUGMENTATION_TOP_GLOW_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "augmentationbasestatchance":
+			AUGMENTATION_BASESTAT_CHANCE = Integer.parseInt(pValue);
+			break;
+		case "hpregenmultiplier":
+			HP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
+			break;
+		case "mpregenmultiplier":
+			MP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
+			break;
+		case "cpregenmultiplier":
+			CP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
+			break;
+		case "raidhpregenmultiplier":
+			RAID_HP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
+			break;
+		case "raidmpregenmultiplier":
+			RAID_MP_REGEN_MULTIPLIER = Double.parseDouble(pValue);
+			break;
+		case "raidpdefencemultiplier":
+			RAID_PDEFENCE_MULTIPLIER = Double.parseDouble(pValue) / 100;
+			break;
+		case "raidmdefencemultiplier":
+			RAID_MDEFENCE_MULTIPLIER = Double.parseDouble(pValue) / 100;
+			break;
+		case "raidpattackmultiplier":
+			RAID_PATTACK_MULTIPLIER = Double.parseDouble(pValue) / 100;
+			break;
+		case "raidmattackmultiplier":
+			RAID_MATTACK_MULTIPLIER = Double.parseDouble(pValue) / 100;
+			break;
+		case "raidminionrespawntime":
+			RAID_MINION_RESPAWN_TIMER = Integer.parseInt(pValue);
+			break;
+		case "raidchaostime":
+			RAID_CHAOS_TIME = Integer.parseInt(pValue);
+			break;
+		case "grandchaostime":
+			GRAND_CHAOS_TIME = Integer.parseInt(pValue);
+			break;
+		case "minionchaostime":
+			MINION_CHAOS_TIME = Integer.parseInt(pValue);
+			break;
+		case "startingadena":
+			STARTING_ADENA = Long.parseLong(pValue);
+			break;
+		case "startinglevel":
+			STARTING_LEVEL = Byte.parseByte(pValue);
+			break;
+		case "startingsp":
+			STARTING_SP = Integer.parseInt(pValue);
+			break;
+		case "unstuckinterval":
+			UNSTUCK_INTERVAL = Integer.parseInt(pValue);
+			break;
+		case "teleportwatchdogtimeout":
+			TELEPORT_WATCHDOG_TIMEOUT = Integer.parseInt(pValue);
+			break;
+		case "playerspawnprotection":
+			PLAYER_SPAWN_PROTECTION = Integer.parseInt(pValue);
+			break;
+		case "playerfakedeathupprotection":
+			PLAYER_FAKEDEATH_UP_PROTECTION = Integer.parseInt(pValue);
+			break;
+		case "partyxpcutoffmethod":
+			PARTY_XP_CUTOFF_METHOD = pValue;
+			break;
+		case "partyxpcutoffpercent":
+			PARTY_XP_CUTOFF_PERCENT = Double.parseDouble(pValue);
+			break;
+		case "partyxpcutofflevel":
+			PARTY_XP_CUTOFF_LEVEL = Integer.parseInt(pValue);
+			break;
+		case "respawnrestorecp":
+			RESPAWN_RESTORE_CP = Double.parseDouble(pValue) / 100;
+			break;
+		case "respawnrestorehp":
+			RESPAWN_RESTORE_HP = Double.parseDouble(pValue) / 100;
+			break;
+		case "respawnrestoremp":
+			RESPAWN_RESTORE_MP = Double.parseDouble(pValue) / 100;
+			break;
+		case "maxpvtstoresellslotsdwarf":
+			MAX_PVTSTORESELL_SLOTS_DWARF = Integer.parseInt(pValue);
+			break;
+		case "maxpvtstoresellslotsother":
+			MAX_PVTSTORESELL_SLOTS_OTHER = Integer.parseInt(pValue);
+			break;
+		case "maxpvtstorebuyslotsdwarf":
+			MAX_PVTSTOREBUY_SLOTS_DWARF = Integer.parseInt(pValue);
+			break;
+		case "maxpvtstorebuyslotsother":
+			MAX_PVTSTOREBUY_SLOTS_OTHER = Integer.parseInt(pValue);
+			break;
+		case "storeskillcooltime":
+			STORE_SKILL_COOLTIME = Boolean.parseBoolean(pValue);
+			break;
+		case "subclassstoreskillcooltime":
+			SUBCLASS_STORE_SKILL_COOLTIME = Boolean.parseBoolean(pValue);
+			break;
+		case "announcemammonspawn":
+			ANNOUNCE_MAMMON_SPAWN = Boolean.parseBoolean(pValue);
+			break;
+		case "altgamecreation":
+			ALT_GAME_CREATION = Boolean.parseBoolean(pValue);
+			break;
+		case "altgamecreationspeed":
+			ALT_GAME_CREATION_SPEED = Double.parseDouble(pValue);
+			break;
+		case "altgamecreationxprate":
+			ALT_GAME_CREATION_XP_RATE = Double.parseDouble(pValue);
+			break;
+		case "altgamecreationrarexpsprate":
+			ALT_GAME_CREATION_RARE_XPSP_RATE = Double.parseDouble(pValue);
+			break;
+		case "altgamecreationsprate":
+			ALT_GAME_CREATION_SP_RATE = Double.parseDouble(pValue);
+			break;
+		case "altweightlimit":
+			ALT_WEIGHT_LIMIT = Double.parseDouble(pValue);
+			break;
+		case "altblacksmithuserecipes":
+			ALT_BLACKSMITH_USE_RECIPES = Boolean.parseBoolean(pValue);
+			break;
+		case "altgameskilllearn":
+			ALT_GAME_SKILL_LEARN = Boolean.parseBoolean(pValue);
+			break;
+		case "removecastlecirclets":
+			REMOVE_CASTLE_CIRCLETS = Boolean.parseBoolean(pValue);
+			break;
+		case "reputationscoreperkill":
+			REPUTATION_SCORE_PER_KILL = Integer.parseInt(pValue);
+			break;
+		case "altgamecancelbyhit":
+			ALT_GAME_CANCEL_BOW = pValue.equalsIgnoreCase("bow") || pValue.equalsIgnoreCase("all");
+			ALT_GAME_CANCEL_CAST = pValue.equalsIgnoreCase("cast") || pValue.equalsIgnoreCase("all");
+			break;
+		case "altshieldblocks":
+			ALT_GAME_SHIELD_BLOCKS = Boolean.parseBoolean(pValue);
+			break;
+		case "altperfectshieldblockrate":
+			ALT_PERFECT_SHLD_BLOCK = Integer.parseInt(pValue);
+			break;
+		case "delevel":
+			ALT_GAME_DELEVEL = Boolean.parseBoolean(pValue);
+			break;
+		case "magicfailures":
+			ALT_GAME_MAGICFAILURES = Boolean.parseBoolean(pValue);
+			break;
+		case "altmobagroinpeacezone":
+			ALT_MOB_AGRO_IN_PEACEZONE = Boolean.parseBoolean(pValue);
+			break;
+		case "altgameexponentxp":
+			ALT_GAME_EXPONENT_XP = Float.parseFloat(pValue);
+			break;
+		case "altgameexponentsp":
+			ALT_GAME_EXPONENT_SP = Float.parseFloat(pValue);
+			break;
+		case "allowclassmasters":
+			ALLOW_CLASS_MASTERS = Boolean.parseBoolean(pValue);
+			break;
+		case "allowentiretree":
+			ALLOW_ENTIRE_TREE = Boolean.parseBoolean(pValue);
+			break;
+		case "alternateclassmaster":
+			ALTERNATE_CLASS_MASTER = Boolean.parseBoolean(pValue);
+			break;
+		case "altpartyrange":
+			ALT_PARTY_RANGE = Integer.parseInt(pValue);
+			break;
+		case "altpartyrange2":
+			ALT_PARTY_RANGE2 = Integer.parseInt(pValue);
+			break;
+		case "altleavepartyleader":
+			ALT_LEAVE_PARTY_LEADER = Boolean.parseBoolean(pValue);
+			break;
+		case "craftingenabled":
+			IS_CRAFTING_ENABLED = Boolean.parseBoolean(pValue);
+			break;
+		case "craftmasterwork":
+			CRAFT_MASTERWORK = Boolean.parseBoolean(pValue);
+			break;
+		case "lifecrystalneeded":
+			LIFE_CRYSTAL_NEEDED = Boolean.parseBoolean(pValue);
+			break;
+		case "autoloot":
+			AUTO_LOOT = Boolean.parseBoolean(pValue);
+			break;
+		case "autolootraids":
+			AUTO_LOOT_RAIDS = Boolean.parseBoolean(pValue);
+			break;
+		case "autolootherbs":
+			AUTO_LOOT_HERBS = Boolean.parseBoolean(pValue);
+			break;
+		case "altkarmaplayercanbekilledinpeacezone":
+			ALT_GAME_KARMA_PLAYER_CAN_BE_KILLED_IN_PEACEZONE = Boolean.parseBoolean(pValue);
+			break;
+		case "altkarmaplayercanshop":
+			ALT_GAME_KARMA_PLAYER_CAN_SHOP = Boolean.parseBoolean(pValue);
+			break;
+		case "altkarmaplayercanusegk":
+			ALT_GAME_KARMA_PLAYER_CAN_USE_GK = Boolean.parseBoolean(pValue);
+			break;
+		case "altkarmaplayercanteleport":
+			ALT_GAME_KARMA_PLAYER_CAN_TELEPORT = Boolean.parseBoolean(pValue);
+			break;
+		case "altkarmaplayercantrade":
+			ALT_GAME_KARMA_PLAYER_CAN_TRADE = Boolean.parseBoolean(pValue);
+			break;
+		case "altkarmaplayercanusewarehouse":
+			ALT_GAME_KARMA_PLAYER_CAN_USE_WAREHOUSE = Boolean.parseBoolean(pValue);
+			break;
+		case "maxpersonalfamepoints":
+			MAX_PERSONAL_FAME_POINTS = Integer.parseInt(pValue);
+			break;
+		case "fortresszonefametaskfrequency":
+			FORTRESS_ZONE_FAME_TASK_FREQUENCY = Integer.parseInt(pValue);
+			break;
+		case "fortresszonefameaquirepoints":
+			FORTRESS_ZONE_FAME_AQUIRE_POINTS = Integer.parseInt(pValue);
+			break;
+		case "castlezonefametaskfrequency":
+			CASTLE_ZONE_FAME_TASK_FREQUENCY = Integer.parseInt(pValue);
+			break;
+		case "castlezonefameaquirepoints":
+			CASTLE_ZONE_FAME_AQUIRE_POINTS = Integer.parseInt(pValue);
+			break;
+		case "altcastlefordawn":
+			ALT_GAME_CASTLE_DAWN = Boolean.parseBoolean(pValue);
+			break;
+		case "altcastlefordusk":
+			ALT_GAME_CASTLE_DUSK = Boolean.parseBoolean(pValue);
+			break;
+		case "altrequireclancastle":
+			ALT_GAME_REQUIRE_CLAN_CASTLE = Boolean.parseBoolean(pValue);
+			break;
+		case "altfreeteleporting":
+			ALT_GAME_FREE_TELEPORT = Boolean.parseBoolean(pValue);
+			break;
+		case "altsubclasswithoutquests":
+			ALT_GAME_SUBCLASS_WITHOUT_QUESTS = Boolean.parseBoolean(pValue);
+			break;
+		case "altsubclasseverywhere":
+			ALT_GAME_SUBCLASS_EVERYWHERE = Boolean.parseBoolean(pValue);
+			break;
+		case "altmemberscanwithdrawfromclanwh":
+			ALT_MEMBERS_CAN_WITHDRAW_FROM_CLANWH = Boolean.parseBoolean(pValue);
+			break;
+		case "dwarfrecipelimit":
+			DWARF_RECIPE_LIMIT = Integer.parseInt(pValue);
+			break;
+		case "commonrecipelimit":
+			COMMON_RECIPE_LIMIT = Integer.parseInt(pValue);
+			break;
+		case "dressme":
+			L2JMOD_DRESS_ME_ENABLED = Boolean.parseBoolean(pValue);
+			break;
+		case "allowwedding":
+			L2JMOD_ALLOW_WEDDING = Boolean.parseBoolean(pValue);
+			break;
+		case "weddingprice":
+			L2JMOD_WEDDING_PRICE = Integer.parseInt(pValue);
+			break;
+		case "weddingpunishinfidelity":
+			L2JMOD_WEDDING_PUNISH_INFIDELITY = Boolean.parseBoolean(pValue);
+			break;
+		case "weddingteleport":
+			L2JMOD_WEDDING_TELEPORT = Boolean.parseBoolean(pValue);
+			break;
+		case "weddingteleportprice":
+			L2JMOD_WEDDING_TELEPORT_PRICE = Integer.parseInt(pValue);
+			break;
+		case "weddingteleportduration":
+			L2JMOD_WEDDING_TELEPORT_DURATION = Integer.parseInt(pValue);
+			break;
+		case "weddingallowsamesex":
+			L2JMOD_WEDDING_SAMESEX = Boolean.parseBoolean(pValue);
+			break;
+		case "weddingformalwear":
+			L2JMOD_WEDDING_FORMALWEAR = Boolean.parseBoolean(pValue);
+			break;
+		case "weddingdivorcecosts":
+			L2JMOD_WEDDING_DIVORCE_COSTS = Integer.parseInt(pValue);
+			break;
+		case "enablewarehousesortingclan":
+			L2JMOD_ENABLE_WAREHOUSESORTING_CLAN = Boolean.parseBoolean(pValue);
+			break;
+		case "enablewarehousesortingprivate":
+			L2JMOD_ENABLE_WAREHOUSESORTING_PRIVATE = Boolean.parseBoolean(pValue);
+			break;
+		case "enablemanapotionsupport":
+			L2JMOD_ENABLE_MANA_POTIONS_SUPPORT = Boolean.parseBoolean(pValue);
+			break;
+		case "displayservertime":
+			L2JMOD_DISPLAY_SERVER_TIME = Boolean.parseBoolean(pValue);
+			break;
+		case "antifeedenable":
+			L2JMOD_ANTIFEED_ENABLE = Boolean.parseBoolean(pValue);
+			break;
+		case "antifeeddualbox":
+			L2JMOD_ANTIFEED_DUALBOX = Boolean.parseBoolean(pValue);
+			break;
+		case "antifeeddisconnectedasdualbox":
+			L2JMOD_ANTIFEED_DISCONNECTED_AS_DUALBOX = Boolean.parseBoolean(pValue);
+			break;
+		case "antifeedinterval":
+			L2JMOD_ANTIFEED_INTERVAL = 1000 * Integer.parseInt(pValue);
+			break;
+		case "cangmdropequipment":
+			KARMA_DROP_GM = Boolean.parseBoolean(pValue);
+			break;
+		case "awardpkkillpvppoint":
+			KARMA_AWARD_PK_KILL = Boolean.parseBoolean(pValue);
+			break;
+		case "minimumpkrequiredtodrop":
+			KARMA_PK_LIMIT = Integer.parseInt(pValue);
+			break;
+		case "pvpvsnormaltime":
+			PVP_NORMAL_TIME = Integer.parseInt(pValue);
+			break;
+		case "pvpvspvptime":
+			PVP_PVP_TIME = Integer.parseInt(pValue);
+			break;
+		case "globalchat":
+			DEFAULT_GLOBAL_CHAT = pValue;
+			break;
+		case "tradechat":
+			DEFAULT_TRADE_CHAT = pValue;
+			break;
+		default:
+			try {
+				// TODO: stupid GB configs...
+				if (!pName.startsWith("Interval_") && !pName.startsWith("Random_")) {
+					pName = pName.toUpperCase();
 				}
-				catch (NoSuchFieldException e)
-				{
+				Field clazField = Config.class.getField(pName);
+				int modifiers = clazField.getModifiers();
+				// just in case :)
+				if (!Modifier.isStatic(modifiers) || !Modifier.isPublic(modifiers) || Modifier.isFinal(modifiers)) {
+					throw new SecurityException("Cannot modify non public, non static or final config!");
+				}
+
+				if (clazField.getType() == int.class) {
+					clazField.setInt(clazField, Integer.parseInt(pValue));
+				} else if (clazField.getType() == short.class) {
+					clazField.setShort(clazField, Short.parseShort(pValue));
+				} else if (clazField.getType() == byte.class) {
+					clazField.setByte(clazField, Byte.parseByte(pValue));
+				} else if (clazField.getType() == long.class) {
+					clazField.setLong(clazField, Long.parseLong(pValue));
+				} else if (clazField.getType() == float.class) {
+					clazField.setFloat(clazField, Float.parseFloat(pValue));
+				} else if (clazField.getType() == double.class) {
+					clazField.setDouble(clazField, Double.parseDouble(pValue));
+				} else if (clazField.getType() == boolean.class) {
+					clazField.setBoolean(clazField, Boolean.parseBoolean(pValue));
+				} else if (clazField.getType() == String.class) {
+					clazField.set(clazField, pValue);
+				} else {
 					return false;
 				}
-				catch (Exception e)
-				{
-					_log.warn(String.valueOf(e));
-					return false;
-				}
+			} catch (NoSuchFieldException e) {
+				return false;
+			} catch (Exception e) {
+				_log.warn(String.valueOf(e));
+				return false;
+			}
 		}
 		return true;
 	}
-	
+
 	/**
 	 * Save hexadecimal ID of the server in the L2Properties file.<br>
 	 * Check {@link #HEXID_FILE}.
+	 * 
 	 * @param serverId the ID of the server whose hexId to save
-	 * @param hexId the hexadecimal ID to store
+	 * @param hexId    the hexadecimal ID to store
 	 */
-	public static void saveHexid(int serverId, String hexId)
-	{
+	public static void saveHexid(int serverId, String hexId) {
 		Config.saveHexid(serverId, hexId, HEXID_FILE);
 	}
-	
+
 	/**
 	 * Save hexadecimal ID of the server in the L2Properties file.
+	 * 
 	 * @param serverId the ID of the server whose hexId to save
-	 * @param hexId the hexadecimal ID to store
+	 * @param hexId    the hexadecimal ID to store
 	 * @param fileName name of the L2Properties file
 	 */
-	public static void saveHexid(int serverId, String hexId, String fileName)
-	{
-		try
-		{
+	public static void saveHexid(int serverId, String hexId, String fileName) {
+		try {
 			Properties hexSetting = new Properties();
 			File file = new File(fileName);
 			// Create a new empty file only if it doesn't exist
 			file.createNewFile();
-			try (OutputStream out = new FileOutputStream(file))
-			{
+			try (OutputStream out = new FileOutputStream(file)) {
 				hexSetting.setProperty("ServerID", String.valueOf(serverId));
 				hexSetting.setProperty("HexID", hexId);
 				hexSetting.store(out, "the hexID to auth into login");
 			}
-		}
-		catch (Exception e)
-		{
+		} catch (Exception e) {
 			_log.warn(StringUtil.concat("Failed to save hex id to ", fileName, " File."));
 			_log.warn("Config: " + e.getMessage());
 		}
 	}
-	
-	public static int getServerTypeId(String[] serverTypes)
-	{
+
+	public static int getServerTypeId(String[] serverTypes) {
 		int tType = 0;
-		for (String cType : serverTypes)
-		{
-			switch (cType.trim().toLowerCase())
-			{
-				case "normal":
-					tType |= 0x01;
-					break;
-				case "relax":
-					tType |= 0x02;
-					break;
-				case "test":
-					tType |= 0x04;
-					break;
-				case "nolabel":
-					tType |= 0x08;
-					break;
-				case "restricted":
-					tType |= 0x10;
-					break;
-				case "event":
-					tType |= 0x20;
-					break;
-				case "free":
-					tType |= 0x40;
-					break;
-				default:
-					break;
+		for (String cType : serverTypes) {
+			switch (cType.trim().toLowerCase()) {
+			case "normal":
+				tType |= 0x01;
+				break;
+			case "relax":
+				tType |= 0x02;
+				break;
+			case "test":
+				tType |= 0x04;
+				break;
+			case "nolabel":
+				tType |= 0x08;
+				break;
+			case "restricted":
+				tType |= 0x10;
+				break;
+			case "event":
+				tType |= 0x20;
+				break;
+			case "free":
+				tType |= 0x40;
+				break;
+			default:
+				break;
 			}
 		}
 		return tType;
 	}
-	
-	public static class ClassMasterSettings
-	{
+
+	public static class ClassMasterSettings {
 		private final Map<Integer, Map<Integer, Integer>> _claimItems;
 		private final Map<Integer, Map<Integer, Integer>> _rewardItems;
 		private final Map<Integer, Boolean> _allowedClassChange;
-		
-		public ClassMasterSettings(String _configLine)
-		{
+
+		public ClassMasterSettings(String _configLine) {
 			_claimItems = new HashMap<>(3);
 			_rewardItems = new HashMap<>(3);
 			_allowedClassChange = new HashMap<>(3);
-			if (_configLine != null)
-			{
+			if (_configLine != null) {
 				parseConfigLine(_configLine.trim());
 			}
 		}
-		
-		private void parseConfigLine(String _configLine)
-		{
+
+		private void parseConfigLine(String _configLine) {
 			StringTokenizer st = new StringTokenizer(_configLine, ";");
-			
-			while (st.hasMoreTokens())
-			{
+
+			while (st.hasMoreTokens()) {
 				// get allowed class change
 				int job = Integer.parseInt(st.nextToken());
-				
+
 				_allowedClassChange.put(job, true);
-				
+
 				Map<Integer, Integer> _items = new HashMap<>();
 				// parse items needed for class change
-				if (st.hasMoreTokens())
-				{
+				if (st.hasMoreTokens()) {
 					StringTokenizer st2 = new StringTokenizer(st.nextToken(), "[],");
-					
-					while (st2.hasMoreTokens())
-					{
+
+					while (st2.hasMoreTokens()) {
 						StringTokenizer st3 = new StringTokenizer(st2.nextToken(), "()");
 						int _itemId = Integer.parseInt(st3.nextToken());
 						int _quantity = Integer.parseInt(st3.nextToken());
 						_items.put(_itemId, _quantity);
 					}
 				}
-				
+
 				_claimItems.put(job, _items);
-				
+
 				_items = new HashMap<>();
 				// parse gifts after class change
-				if (st.hasMoreTokens())
-				{
+				if (st.hasMoreTokens()) {
 					StringTokenizer st2 = new StringTokenizer(st.nextToken(), "[],");
-					
-					while (st2.hasMoreTokens())
-					{
+
+					while (st2.hasMoreTokens()) {
 						StringTokenizer st3 = new StringTokenizer(st2.nextToken(), "()");
 						int _itemId = Integer.parseInt(st3.nextToken());
 						int _quantity = Integer.parseInt(st3.nextToken());
 						_items.put(_itemId, _quantity);
 					}
 				}
-				
+
 				_rewardItems.put(job, _items);
 			}
 		}
-		
-		public boolean isAllowed(int job)
-		{
-			if (_allowedClassChange == null)
-			{
+
+		public boolean isAllowed(int job) {
+			if (_allowedClassChange == null) {
 				return false;
 			}
-			if (_allowedClassChange.containsKey(job))
-			{
+			if (_allowedClassChange.containsKey(job)) {
 				return _allowedClassChange.get(job);
 			}
-			
+
 			return false;
 		}
-		
-		public Map<Integer, Integer> getRewardItems(int job)
-		{
-			if (_rewardItems.containsKey(job))
-			{
+
+		public Map<Integer, Integer> getRewardItems(int job) {
+			if (_rewardItems.containsKey(job)) {
 				return _rewardItems.get(job);
 			}
-			
+
 			return null;
 		}
-		
-		public Map<Integer, Integer> getRequireItems(int job)
-		{
-			if (_claimItems.containsKey(job))
-			{
+
+		public Map<Integer, Integer> getRequireItems(int job) {
+			if (_claimItems.containsKey(job)) {
 				return _claimItems.get(job);
 			}
-			
+
 			return null;
 		}
 	}
-	
+
 	/**
 	 * @param line the string line to parse
 	 * @return a parsed float map
 	 */
-	private static Map<Integer, Float> parseConfigLine(String line)
-	{
+	private static Map<Integer, Float> parseConfigLine(String line) {
 		String[] propertySplit = line.split(",");
 		Map<Integer, Float> ret = new HashMap<>(propertySplit.length);
 		int i = 0;
-		for (String value : propertySplit)
-		{
+		for (String value : propertySplit) {
 			ret.put(i++, Float.parseFloat(value));
 		}
 		return ret;
 	}
-	
+
 	/**
-	 * Parse a config value from its string representation to a two-dimensional int array.<br>
-	 * The format of the value to be parsed should be as follows: "item1Id,item1Amount;item2Id,item2Amount;...itemNId,itemNAmount".
+	 * Parse a config value from its string representation to a two-dimensional int
+	 * array.<br>
+	 * The format of the value to be parsed should be as follows:
+	 * "item1Id,item1Amount;item2Id,item2Amount;...itemNId,itemNAmount".
+	 * 
 	 * @param line the value of the parameter to parse
 	 * @return the parsed list or {@code null} if nothing was parsed
 	 */
-	private static int[][] parseItemsList(String line)
-	{
+	private static int[][] parseItemsList(String line) {
 		final String[] propertySplit = line.split(";");
-		if (propertySplit.length == 0)
-		{
+		if (propertySplit.length == 0) {
 			// nothing to do here
 			return null;
 		}
-		
+
 		int i = 0;
 		String[] valueSplit;
 		final int[][] result = new int[propertySplit.length][];
 		int[] tmp;
-		for (String value : propertySplit)
-		{
+		for (String value : propertySplit) {
 			valueSplit = value.split(",");
-			if (valueSplit.length != 2)
-			{
-				_log.warn(StringUtil.concat("parseItemsList[Config.load()]: invalid entry -> \"", valueSplit[0], "\", should be itemId,itemNumber. Skipping to the next entry in the list."));
+			if (valueSplit.length != 2) {
+				_log.warn(StringUtil.concat("parseItemsList[Config.load()]: invalid entry -> \"", valueSplit[0],
+						"\", should be itemId,itemNumber. Skipping to the next entry in the list."));
 				continue;
 			}
-			
+
 			tmp = new int[2];
-			try
-			{
+			try {
 				tmp[0] = Integer.parseInt(valueSplit[0]);
-			}
-			catch (NumberFormatException e)
-			{
-				_log.warn(StringUtil.concat("parseItemsList[Config.load()]: invalid itemId -> \"", valueSplit[0], "\", value must be an integer. Skipping to the next entry in the list."));
+			} catch (NumberFormatException e) {
+				_log.warn(StringUtil.concat("parseItemsList[Config.load()]: invalid itemId -> \"", valueSplit[0],
+						"\", value must be an integer. Skipping to the next entry in the list."));
 				continue;
 			}
-			try
-			{
+			try {
 				tmp[1] = Integer.parseInt(valueSplit[1]);
-			}
-			catch (NumberFormatException e)
-			{
-				_log.warn(StringUtil.concat("parseItemsList[Config.load()]: invalid item number -> \"", valueSplit[1], "\", value must be an integer. Skipping to the next entry in the list."));
+			} catch (NumberFormatException e) {
+				_log.warn(StringUtil.concat("parseItemsList[Config.load()]: invalid item number -> \"", valueSplit[1],
+						"\", value must be an integer. Skipping to the next entry in the list."));
 				continue;
 			}
 			result[i++] = tmp;
 		}
 		return result;
 	}
-	
-	private static class IPConfigData implements IXmlReader
-	{
+
+	private static class IPConfigData implements IXmlReader {
 		private static final List<String> _subnets = new ArrayList<>(5);
 		private static final List<String> _hosts = new ArrayList<>(5);
-		
-		public IPConfigData()
-		{
+
+		public IPConfigData() {
 			load();
 		}
-		
+
 		@Override
-		public void load()
-		{
+		public void load() {
 			File f = new File(IP_CONFIG_FILE);
-			if (f.exists())
-			{
+			if (f.exists()) {
 				LOGGER.info("Network Config: ipconfig.xml exists using manual configuration...");
 				parseFile(new File(IP_CONFIG_FILE));
-			}
-			else
+			} else
 			// Auto configuration...
 			{
 				LOGGER.info("Network Config: ipconfig.xml doesn't exists using automatic configuration...");
 				autoIpConfig();
 			}
 		}
-		
+
 		@Override
-		public void parseDocument(Document doc)
-		{
+		public void parseDocument(Document doc) {
 			NamedNodeMap attrs;
-			for (Node n = doc.getFirstChild(); n != null; n = n.getNextSibling())
-			{
-				if ("gameserver".equalsIgnoreCase(n.getNodeName()))
-				{
-					for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
-					{
-						if ("define".equalsIgnoreCase(d.getNodeName()))
-						{
+			for (Node n = doc.getFirstChild(); n != null; n = n.getNextSibling()) {
+				if ("gameserver".equalsIgnoreCase(n.getNodeName())) {
+					for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling()) {
+						if ("define".equalsIgnoreCase(d.getNodeName())) {
 							attrs = d.getAttributes();
 							_subnets.add(attrs.getNamedItem("subnet").getNodeValue());
 							_hosts.add(attrs.getNamedItem("address").getNodeValue());
-							
-							if (_hosts.size() != _subnets.size())
-							{
-								LOGGER.warn("Failed to Load " + IP_CONFIG_FILE + " File - subnets does not match server addresses.");
+
+							if (_hosts.size() != _subnets.size()) {
+								LOGGER.warn("Failed to Load " + IP_CONFIG_FILE
+										+ " File - subnets does not match server addresses.");
 							}
 						}
 					}
-					
+
 					Node att = n.getAttributes().getNamedItem("address");
-					if (att == null)
-					{
+					if (att == null) {
 						LOGGER.warn("Failed to load " + IP_CONFIG_FILE + " file - default server address is missing.");
 						_hosts.add("127.0.0.1");
-					}
-					else
-					{
+					} else {
 						_hosts.add(att.getNodeValue());
 					}
 					_subnets.add("0.0.0.0/0");
 				}
 			}
 		}
-		
-		protected void autoIpConfig()
-		{
+
+		protected void autoIpConfig() {
 			String externalIp = "127.0.0.1";
-			try
-			{
+			try {
 				URL autoIp = new URL("http://ip1.dynupdate.no-ip.com:8245/");
-				try (BufferedReader in = new BufferedReader(new InputStreamReader(autoIp.openStream())))
-				{
+				try (BufferedReader in = new BufferedReader(new InputStreamReader(autoIp.openStream()))) {
 					externalIp = in.readLine();
 				}
-			}
-			catch (IOException e)
-			{
-				LOGGER.info("Network Config: Failed to connect to ip1.dynupdate.no-ip.com please check your internet connection using 127.0.0.1!");
+			} catch (IOException e) {
+				LOGGER.info(
+						"Network Config: Failed to connect to ip1.dynupdate.no-ip.com please check your internet connection using 127.0.0.1!");
 				externalIp = "127.0.0.1";
 			}
-			
-			try
-			{
+
+			try {
 				Enumeration<NetworkInterface> niList = NetworkInterface.getNetworkInterfaces();
-				
-				while (niList.hasMoreElements())
-				{
+
+				while (niList.hasMoreElements()) {
 					NetworkInterface ni = niList.nextElement();
-					
-					if (!ni.isUp() || ni.isVirtual())
-					{
+
+					if (!ni.isUp() || ni.isVirtual()) {
 						continue;
 					}
-					
-					if (!ni.isLoopback() && ((ni.getHardwareAddress() == null) || (ni.getHardwareAddress().length != 6)))
-					{
+
+					if (!ni.isLoopback()
+							&& ((ni.getHardwareAddress() == null) || (ni.getHardwareAddress().length != 6))) {
 						continue;
 					}
-					
-					for (InterfaceAddress ia : ni.getInterfaceAddresses())
-					{
-						if (ia.getAddress() instanceof Inet6Address)
-						{
+
+					for (InterfaceAddress ia : ni.getInterfaceAddresses()) {
+						if (ia.getAddress() instanceof Inet6Address) {
 							continue;
 						}
-						
+
 						final String hostAddress = ia.getAddress().getHostAddress();
 						final int subnetPrefixLength = ia.getNetworkPrefixLength();
-						final int subnetMaskInt = IntStream.rangeClosed(1, subnetPrefixLength).reduce((r, e) -> (r << 1) + 1).orElse(0) << (32 - subnetPrefixLength);
-						final int hostAddressInt = Arrays.stream(hostAddress.split("\\.")).mapToInt(Integer::parseInt).reduce((r, e) -> (r << 8) + e).orElse(0);
+						final int subnetMaskInt = IntStream.rangeClosed(1, subnetPrefixLength)
+								.reduce((r, e) -> (r << 1) + 1).orElse(0) << (32 - subnetPrefixLength);
+						final int hostAddressInt = Arrays.stream(hostAddress.split("\\.")).mapToInt(Integer::parseInt)
+								.reduce((r, e) -> (r << 8) + e).orElse(0);
 						final int subnetAddressInt = hostAddressInt & subnetMaskInt;
-						final String subnetAddress = ((subnetAddressInt >> 24) & 0xFF) + "." + ((subnetAddressInt >> 16) & 0xFF) + "." + ((subnetAddressInt >> 8) & 0xFF) + "." + (subnetAddressInt & 0xFF);
+						final String subnetAddress = ((subnetAddressInt >> 24) & 0xFF) + "."
+								+ ((subnetAddressInt >> 16) & 0xFF) + "." + ((subnetAddressInt >> 8) & 0xFF) + "."
+								+ (subnetAddressInt & 0xFF);
 						final String subnet = subnetAddress + '/' + subnetPrefixLength;
-						if (!_subnets.contains(subnet) && !subnet.equals("0.0.0.0/0"))
-						{
+						if (!_subnets.contains(subnet) && !subnet.equals("0.0.0.0/0")) {
 							_subnets.add(subnet);
 							_hosts.add(hostAddress);
 							LOGGER.info("Network Config: Adding new subnet: " + subnet + " address: " + hostAddress);
 						}
 					}
 				}
-				
+
 				// External host and subnet
 				_hosts.add(externalIp);
 				_subnets.add("0.0.0.0/0");
 				LOGGER.info("Network Config: Adding new subnet: 0.0.0.0/0 address: " + externalIp);
-			}
-			catch (SocketException e)
-			{
+			} catch (SocketException e) {
 				LOGGER.info("Network Config: Configuration failed please configure manually using ipconfig.xml", e);
 				System.exit(0);
 			}
 		}
-		
-		protected List<String> getSubnets()
-		{
-			if (_subnets.isEmpty())
-			{
+
+		protected List<String> getSubnets() {
+			if (_subnets.isEmpty()) {
 				return Arrays.asList("0.0.0.0/0");
 			}
 			return _subnets;
 		}
-		
-		protected List<String> getHosts()
-		{
-			if (_hosts.isEmpty())
-			{
+
+		protected List<String> getHosts() {
+			if (_hosts.isEmpty()) {
 				return Arrays.asList("127.0.0.1");
 			}
 			return _hosts;

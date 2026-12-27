@@ -1092,7 +1092,8 @@ public abstract class L2Character extends L2Object implements ISkillsHolder
 		final int timeAtk = calculateTimeBetweenAttacks();
 		final int timeToHit = timeAtk / 2;
 		
-		Attack attack = new Attack(this, target, isChargedShot(ShotType.SOULSHOTS), (weaponItem != null) ? weaponItem.getItemGradeSPlus().getId() : 0);
+		final int shotEffect = isPlayer() ? getActingPlayer().getShotEffect() : (weaponItem != null) ? weaponItem.getItemGradeSPlus().getId() : 0;
+		Attack attack = new Attack(this, target, isChargedShot(ShotType.SOULSHOTS), shotEffect);
 		setHeading(Util.calculateHeadingFrom(this, target));
 		int reuse = calculateReuseTime(weaponItem);
 		
